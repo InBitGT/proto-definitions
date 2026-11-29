@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.11
 // 	protoc        v7.34.1
-// source: proto/inventory/pos_consume/pos_consume.proto
+// source: inventory/pos_consume/pos_consume.proto
 
 package posconsumepb
 
@@ -22,16 +22,17 @@ const (
 )
 
 type ConsumeDirectProductLine struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ProductId     uint64                 `protobuf:"varint,1,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
-	Quantity      float64                `protobuf:"fixed64,2,opt,name=quantity,proto3" json:"quantity,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	ProductId       uint64                 `protobuf:"varint,1,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	Quantity        float64                `protobuf:"fixed64,2,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	UnitOfMeasureId uint64                 `protobuf:"varint,3,opt,name=unit_of_measure_id,json=unitOfMeasureId,proto3" json:"unit_of_measure_id,omitempty"` // ← nuevo: unidad en que se vende; 0 = unidad de inventario del producto
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ConsumeDirectProductLine) Reset() {
 	*x = ConsumeDirectProductLine{}
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[0]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -43,7 +44,7 @@ func (x *ConsumeDirectProductLine) String() string {
 func (*ConsumeDirectProductLine) ProtoMessage() {}
 
 func (x *ConsumeDirectProductLine) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[0]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -56,7 +57,7 @@ func (x *ConsumeDirectProductLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConsumeDirectProductLine.ProtoReflect.Descriptor instead.
 func (*ConsumeDirectProductLine) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{0}
+	return file_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *ConsumeDirectProductLine) GetProductId() uint64 {
@@ -69,6 +70,13 @@ func (x *ConsumeDirectProductLine) GetProductId() uint64 {
 func (x *ConsumeDirectProductLine) GetQuantity() float64 {
 	if x != nil {
 		return x.Quantity
+	}
+	return 0
+}
+
+func (x *ConsumeDirectProductLine) GetUnitOfMeasureId() uint64 {
+	if x != nil {
+		return x.UnitOfMeasureId
 	}
 	return 0
 }
@@ -86,7 +94,7 @@ type ConsumeDirectProductRequest struct {
 
 func (x *ConsumeDirectProductRequest) Reset() {
 	*x = ConsumeDirectProductRequest{}
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[1]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -98,7 +106,7 @@ func (x *ConsumeDirectProductRequest) String() string {
 func (*ConsumeDirectProductRequest) ProtoMessage() {}
 
 func (x *ConsumeDirectProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[1]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -111,7 +119,7 @@ func (x *ConsumeDirectProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConsumeDirectProductRequest.ProtoReflect.Descriptor instead.
 func (*ConsumeDirectProductRequest) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{1}
+	return file_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *ConsumeDirectProductRequest) GetWarehouseId() uint64 {
@@ -161,7 +169,7 @@ type ConsumeDirectProductResultLine struct {
 
 func (x *ConsumeDirectProductResultLine) Reset() {
 	*x = ConsumeDirectProductResultLine{}
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[2]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -173,7 +181,7 @@ func (x *ConsumeDirectProductResultLine) String() string {
 func (*ConsumeDirectProductResultLine) ProtoMessage() {}
 
 func (x *ConsumeDirectProductResultLine) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[2]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -186,7 +194,7 @@ func (x *ConsumeDirectProductResultLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConsumeDirectProductResultLine.ProtoReflect.Descriptor instead.
 func (*ConsumeDirectProductResultLine) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{2}
+	return file_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *ConsumeDirectProductResultLine) GetProductId() uint64 {
@@ -229,7 +237,7 @@ type ConsumeDirectProductResponse struct {
 
 func (x *ConsumeDirectProductResponse) Reset() {
 	*x = ConsumeDirectProductResponse{}
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[3]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -241,7 +249,7 @@ func (x *ConsumeDirectProductResponse) String() string {
 func (*ConsumeDirectProductResponse) ProtoMessage() {}
 
 func (x *ConsumeDirectProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[3]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -254,7 +262,7 @@ func (x *ConsumeDirectProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConsumeDirectProductResponse.ProtoReflect.Descriptor instead.
 func (*ConsumeDirectProductResponse) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{3}
+	return file_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ConsumeDirectProductResponse) GetSuccess() bool {
@@ -296,7 +304,7 @@ type ReverseConsumeProductLine struct {
 
 func (x *ReverseConsumeProductLine) Reset() {
 	*x = ReverseConsumeProductLine{}
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[4]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -308,7 +316,7 @@ func (x *ReverseConsumeProductLine) String() string {
 func (*ReverseConsumeProductLine) ProtoMessage() {}
 
 func (x *ReverseConsumeProductLine) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[4]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -321,7 +329,7 @@ func (x *ReverseConsumeProductLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReverseConsumeProductLine.ProtoReflect.Descriptor instead.
 func (*ReverseConsumeProductLine) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{4}
+	return file_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ReverseConsumeProductLine) GetProductId() uint64 {
@@ -361,7 +369,7 @@ type ReverseConsumeProductRequest struct {
 
 func (x *ReverseConsumeProductRequest) Reset() {
 	*x = ReverseConsumeProductRequest{}
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[5]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -373,7 +381,7 @@ func (x *ReverseConsumeProductRequest) String() string {
 func (*ReverseConsumeProductRequest) ProtoMessage() {}
 
 func (x *ReverseConsumeProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[5]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -386,7 +394,7 @@ func (x *ReverseConsumeProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReverseConsumeProductRequest.ProtoReflect.Descriptor instead.
 func (*ReverseConsumeProductRequest) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{5}
+	return file_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ReverseConsumeProductRequest) GetWarehouseId() uint64 {
@@ -436,7 +444,7 @@ type ReverseConsumeProductResponse struct {
 
 func (x *ReverseConsumeProductResponse) Reset() {
 	*x = ReverseConsumeProductResponse{}
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[6]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -448,7 +456,7 @@ func (x *ReverseConsumeProductResponse) String() string {
 func (*ReverseConsumeProductResponse) ProtoMessage() {}
 
 func (x *ReverseConsumeProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[6]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -461,7 +469,7 @@ func (x *ReverseConsumeProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReverseConsumeProductResponse.ProtoReflect.Descriptor instead.
 func (*ReverseConsumeProductResponse) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{6}
+	return file_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ReverseConsumeProductResponse) GetSuccess() bool {
@@ -506,7 +514,7 @@ type ConsumeCheckoutPackagingLine struct {
 
 func (x *ConsumeCheckoutPackagingLine) Reset() {
 	*x = ConsumeCheckoutPackagingLine{}
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[7]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -518,7 +526,7 @@ func (x *ConsumeCheckoutPackagingLine) String() string {
 func (*ConsumeCheckoutPackagingLine) ProtoMessage() {}
 
 func (x *ConsumeCheckoutPackagingLine) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[7]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -531,7 +539,7 @@ func (x *ConsumeCheckoutPackagingLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConsumeCheckoutPackagingLine.ProtoReflect.Descriptor instead.
 func (*ConsumeCheckoutPackagingLine) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{7}
+	return file_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ConsumeCheckoutPackagingLine) GetProductId() uint64 {
@@ -561,7 +569,7 @@ type ConsumeCheckoutPackagingRequest struct {
 
 func (x *ConsumeCheckoutPackagingRequest) Reset() {
 	*x = ConsumeCheckoutPackagingRequest{}
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[8]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -573,7 +581,7 @@ func (x *ConsumeCheckoutPackagingRequest) String() string {
 func (*ConsumeCheckoutPackagingRequest) ProtoMessage() {}
 
 func (x *ConsumeCheckoutPackagingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[8]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -586,7 +594,7 @@ func (x *ConsumeCheckoutPackagingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConsumeCheckoutPackagingRequest.ProtoReflect.Descriptor instead.
 func (*ConsumeCheckoutPackagingRequest) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{8}
+	return file_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ConsumeCheckoutPackagingRequest) GetWarehouseId() uint64 {
@@ -638,7 +646,7 @@ type ConsumeCheckoutPackagingResultLine struct {
 
 func (x *ConsumeCheckoutPackagingResultLine) Reset() {
 	*x = ConsumeCheckoutPackagingResultLine{}
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[9]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -650,7 +658,7 @@ func (x *ConsumeCheckoutPackagingResultLine) String() string {
 func (*ConsumeCheckoutPackagingResultLine) ProtoMessage() {}
 
 func (x *ConsumeCheckoutPackagingResultLine) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[9]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -663,7 +671,7 @@ func (x *ConsumeCheckoutPackagingResultLine) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ConsumeCheckoutPackagingResultLine.ProtoReflect.Descriptor instead.
 func (*ConsumeCheckoutPackagingResultLine) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{9}
+	return file_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ConsumeCheckoutPackagingResultLine) GetProductId() uint64 {
@@ -720,7 +728,7 @@ type ConsumeCheckoutPackagingResponse struct {
 
 func (x *ConsumeCheckoutPackagingResponse) Reset() {
 	*x = ConsumeCheckoutPackagingResponse{}
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[10]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -732,7 +740,7 @@ func (x *ConsumeCheckoutPackagingResponse) String() string {
 func (*ConsumeCheckoutPackagingResponse) ProtoMessage() {}
 
 func (x *ConsumeCheckoutPackagingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_pos_consume_pos_consume_proto_msgTypes[10]
+	mi := &file_inventory_pos_consume_pos_consume_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -745,7 +753,7 @@ func (x *ConsumeCheckoutPackagingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConsumeCheckoutPackagingResponse.ProtoReflect.Descriptor instead.
 func (*ConsumeCheckoutPackagingResponse) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{10}
+	return file_inventory_pos_consume_pos_consume_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ConsumeCheckoutPackagingResponse) GetSuccess() bool {
@@ -776,15 +784,16 @@ func (x *ConsumeCheckoutPackagingResponse) GetErrorMessage() string {
 	return ""
 }
 
-var File_proto_inventory_pos_consume_pos_consume_proto protoreflect.FileDescriptor
+var File_inventory_pos_consume_pos_consume_proto protoreflect.FileDescriptor
 
-const file_proto_inventory_pos_consume_pos_consume_proto_rawDesc = "" +
+const file_inventory_pos_consume_pos_consume_proto_rawDesc = "" +
 	"\n" +
-	"-proto/inventory/pos_consume/pos_consume.proto\x12\x15inventory.pos_consume\"U\n" +
+	"'inventory/pos_consume/pos_consume.proto\x12\x15inventory.pos_consume\"\x82\x01\n" +
 	"\x18ConsumeDirectProductLine\x12\x1d\n" +
 	"\n" +
 	"product_id\x18\x01 \x01(\x04R\tproductId\x12\x1a\n" +
-	"\bquantity\x18\x02 \x01(\x01R\bquantity\"\xea\x01\n" +
+	"\bquantity\x18\x02 \x01(\x01R\bquantity\x12+\n" +
+	"\x12unit_of_measure_id\x18\x03 \x01(\x04R\x0funitOfMeasureId\"\xea\x01\n" +
 	"\x1bConsumeDirectProductRequest\x12!\n" +
 	"\fwarehouse_id\x18\x01 \x01(\x04R\vwarehouseId\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\x04R\x06userId\x12!\n" +
@@ -849,19 +858,19 @@ const file_proto_inventory_pos_consume_pos_consume_proto_rawDesc = "" +
 	"\x18ConsumeCheckoutPackaging\x126.inventory.pos_consume.ConsumeCheckoutPackagingRequest\x1a7.inventory.pos_consume.ConsumeCheckoutPackagingResponseBIZGgithub.com/InBitGT/proto-definitions/inventory/pos_consume;posconsumepbb\x06proto3"
 
 var (
-	file_proto_inventory_pos_consume_pos_consume_proto_rawDescOnce sync.Once
-	file_proto_inventory_pos_consume_pos_consume_proto_rawDescData []byte
+	file_inventory_pos_consume_pos_consume_proto_rawDescOnce sync.Once
+	file_inventory_pos_consume_pos_consume_proto_rawDescData []byte
 )
 
-func file_proto_inventory_pos_consume_pos_consume_proto_rawDescGZIP() []byte {
-	file_proto_inventory_pos_consume_pos_consume_proto_rawDescOnce.Do(func() {
-		file_proto_inventory_pos_consume_pos_consume_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_proto_inventory_pos_consume_pos_consume_proto_rawDesc), len(file_proto_inventory_pos_consume_pos_consume_proto_rawDesc)))
+func file_inventory_pos_consume_pos_consume_proto_rawDescGZIP() []byte {
+	file_inventory_pos_consume_pos_consume_proto_rawDescOnce.Do(func() {
+		file_inventory_pos_consume_pos_consume_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_inventory_pos_consume_pos_consume_proto_rawDesc), len(file_inventory_pos_consume_pos_consume_proto_rawDesc)))
 	})
-	return file_proto_inventory_pos_consume_pos_consume_proto_rawDescData
+	return file_inventory_pos_consume_pos_consume_proto_rawDescData
 }
 
-var file_proto_inventory_pos_consume_pos_consume_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
-var file_proto_inventory_pos_consume_pos_consume_proto_goTypes = []any{
+var file_inventory_pos_consume_pos_consume_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_inventory_pos_consume_pos_consume_proto_goTypes = []any{
 	(*ConsumeDirectProductLine)(nil),           // 0: inventory.pos_consume.ConsumeDirectProductLine
 	(*ConsumeDirectProductRequest)(nil),        // 1: inventory.pos_consume.ConsumeDirectProductRequest
 	(*ConsumeDirectProductResultLine)(nil),     // 2: inventory.pos_consume.ConsumeDirectProductResultLine
@@ -874,7 +883,7 @@ var file_proto_inventory_pos_consume_pos_consume_proto_goTypes = []any{
 	(*ConsumeCheckoutPackagingResultLine)(nil), // 9: inventory.pos_consume.ConsumeCheckoutPackagingResultLine
 	(*ConsumeCheckoutPackagingResponse)(nil),   // 10: inventory.pos_consume.ConsumeCheckoutPackagingResponse
 }
-var file_proto_inventory_pos_consume_pos_consume_proto_depIdxs = []int32{
+var file_inventory_pos_consume_pos_consume_proto_depIdxs = []int32{
 	0,  // 0: inventory.pos_consume.ConsumeDirectProductRequest.lines:type_name -> inventory.pos_consume.ConsumeDirectProductLine
 	2,  // 1: inventory.pos_consume.ConsumeDirectProductResponse.lines:type_name -> inventory.pos_consume.ConsumeDirectProductResultLine
 	4,  // 2: inventory.pos_consume.ReverseConsumeProductRequest.lines:type_name -> inventory.pos_consume.ReverseConsumeProductLine
@@ -893,26 +902,26 @@ var file_proto_inventory_pos_consume_pos_consume_proto_depIdxs = []int32{
 	0,  // [0:5] is the sub-list for field type_name
 }
 
-func init() { file_proto_inventory_pos_consume_pos_consume_proto_init() }
-func file_proto_inventory_pos_consume_pos_consume_proto_init() {
-	if File_proto_inventory_pos_consume_pos_consume_proto != nil {
+func init() { file_inventory_pos_consume_pos_consume_proto_init() }
+func file_inventory_pos_consume_pos_consume_proto_init() {
+	if File_inventory_pos_consume_pos_consume_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_inventory_pos_consume_pos_consume_proto_rawDesc), len(file_proto_inventory_pos_consume_pos_consume_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_inventory_pos_consume_pos_consume_proto_rawDesc), len(file_inventory_pos_consume_pos_consume_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_proto_inventory_pos_consume_pos_consume_proto_goTypes,
-		DependencyIndexes: file_proto_inventory_pos_consume_pos_consume_proto_depIdxs,
-		MessageInfos:      file_proto_inventory_pos_consume_pos_consume_proto_msgTypes,
+		GoTypes:           file_inventory_pos_consume_pos_consume_proto_goTypes,
+		DependencyIndexes: file_inventory_pos_consume_pos_consume_proto_depIdxs,
+		MessageInfos:      file_inventory_pos_consume_pos_consume_proto_msgTypes,
 	}.Build()
-	File_proto_inventory_pos_consume_pos_consume_proto = out.File
-	file_proto_inventory_pos_consume_pos_consume_proto_goTypes = nil
-	file_proto_inventory_pos_consume_pos_consume_proto_depIdxs = nil
+	File_inventory_pos_consume_pos_consume_proto = out.File
+	file_inventory_pos_consume_pos_consume_proto_goTypes = nil
+	file_inventory_pos_consume_pos_consume_proto_depIdxs = nil
 }
