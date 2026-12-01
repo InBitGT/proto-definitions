@@ -67,7 +67,7 @@ func (x *GetStaffByEmailRequest) GetEmail() string {
 
 type GetStaffByIDRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	StaffId       uint64                 `protobuf:"varint,1,opt,name=staff_id,json=staffId,proto3" json:"staff_id,omitempty"`
+	Id            uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -102,39 +102,40 @@ func (*GetStaffByIDRequest) Descriptor() ([]byte, []int) {
 	return file_proto_auth_staff_staff_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *GetStaffByIDRequest) GetStaffId() uint64 {
+func (x *GetStaffByIDRequest) GetId() uint64 {
 	if x != nil {
-		return x.StaffId
+		return x.Id
 	}
 	return 0
 }
 
-type StaffRecord struct {
+type StaffAuthResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	StaffId       uint64                 `protobuf:"varint,1,opt,name=staff_id,json=staffId,proto3" json:"staff_id,omitempty"`
+	Id            uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	Email         string                 `protobuf:"bytes,2,opt,name=email,proto3" json:"email,omitempty"`
 	FullName      string                 `protobuf:"bytes,3,opt,name=full_name,json=fullName,proto3" json:"full_name,omitempty"`
-	Role          string                 `protobuf:"bytes,4,opt,name=role,proto3" json:"role,omitempty"`
-	IsActive      bool                   `protobuf:"varint,5,opt,name=is_active,json=isActive,proto3" json:"is_active,omitempty"`
-	PasswordHash  string                 `protobuf:"bytes,6,opt,name=password_hash,json=passwordHash,proto3" json:"password_hash,omitempty"`
+	PasswordHash  string                 `protobuf:"bytes,4,opt,name=password_hash,json=passwordHash,proto3" json:"password_hash,omitempty"`
+	Role          string                 `protobuf:"bytes,5,opt,name=role,proto3" json:"role,omitempty"`
+	IsActive      bool                   `protobuf:"varint,6,opt,name=is_active,json=isActive,proto3" json:"is_active,omitempty"`
+	Status        bool                   `protobuf:"varint,7,opt,name=status,proto3" json:"status,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *StaffRecord) Reset() {
-	*x = StaffRecord{}
+func (x *StaffAuthResponse) Reset() {
+	*x = StaffAuthResponse{}
 	mi := &file_proto_auth_staff_staff_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *StaffRecord) String() string {
+func (x *StaffAuthResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*StaffRecord) ProtoMessage() {}
+func (*StaffAuthResponse) ProtoMessage() {}
 
-func (x *StaffRecord) ProtoReflect() protoreflect.Message {
+func (x *StaffAuthResponse) ProtoReflect() protoreflect.Message {
 	mi := &file_proto_auth_staff_staff_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -146,137 +147,56 @@ func (x *StaffRecord) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use StaffRecord.ProtoReflect.Descriptor instead.
-func (*StaffRecord) Descriptor() ([]byte, []int) {
+// Deprecated: Use StaffAuthResponse.ProtoReflect.Descriptor instead.
+func (*StaffAuthResponse) Descriptor() ([]byte, []int) {
 	return file_proto_auth_staff_staff_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *StaffRecord) GetStaffId() uint64 {
+func (x *StaffAuthResponse) GetId() uint64 {
 	if x != nil {
-		return x.StaffId
+		return x.Id
 	}
 	return 0
 }
 
-func (x *StaffRecord) GetEmail() string {
+func (x *StaffAuthResponse) GetEmail() string {
 	if x != nil {
 		return x.Email
 	}
 	return ""
 }
 
-func (x *StaffRecord) GetFullName() string {
+func (x *StaffAuthResponse) GetFullName() string {
 	if x != nil {
 		return x.FullName
 	}
 	return ""
 }
 
-func (x *StaffRecord) GetRole() string {
-	if x != nil {
-		return x.Role
-	}
-	return ""
-}
-
-func (x *StaffRecord) GetIsActive() bool {
-	if x != nil {
-		return x.IsActive
-	}
-	return false
-}
-
-func (x *StaffRecord) GetPasswordHash() string {
+func (x *StaffAuthResponse) GetPasswordHash() string {
 	if x != nil {
 		return x.PasswordHash
 	}
 	return ""
 }
 
-type MarkStaffLoginRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	StaffId       uint64                 `protobuf:"varint,1,opt,name=staff_id,json=staffId,proto3" json:"staff_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MarkStaffLoginRequest) Reset() {
-	*x = MarkStaffLoginRequest{}
-	mi := &file_proto_auth_staff_staff_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MarkStaffLoginRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MarkStaffLoginRequest) ProtoMessage() {}
-
-func (x *MarkStaffLoginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_auth_staff_staff_proto_msgTypes[3]
+func (x *StaffAuthResponse) GetRole() string {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
+		return x.Role
 	}
-	return mi.MessageOf(x)
+	return ""
 }
 
-// Deprecated: Use MarkStaffLoginRequest.ProtoReflect.Descriptor instead.
-func (*MarkStaffLoginRequest) Descriptor() ([]byte, []int) {
-	return file_proto_auth_staff_staff_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *MarkStaffLoginRequest) GetStaffId() uint64 {
+func (x *StaffAuthResponse) GetIsActive() bool {
 	if x != nil {
-		return x.StaffId
+		return x.IsActive
 	}
-	return 0
+	return false
 }
 
-type MarkStaffLoginResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ok            bool                   `protobuf:"varint,1,opt,name=ok,proto3" json:"ok,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MarkStaffLoginResponse) Reset() {
-	*x = MarkStaffLoginResponse{}
-	mi := &file_proto_auth_staff_staff_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MarkStaffLoginResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MarkStaffLoginResponse) ProtoMessage() {}
-
-func (x *MarkStaffLoginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_auth_staff_staff_proto_msgTypes[4]
+func (x *StaffAuthResponse) GetStatus() bool {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MarkStaffLoginResponse.ProtoReflect.Descriptor instead.
-func (*MarkStaffLoginResponse) Descriptor() ([]byte, []int) {
-	return file_proto_auth_staff_staff_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *MarkStaffLoginResponse) GetOk() bool {
-	if x != nil {
-		return x.Ok
+		return x.Status
 	}
 	return false
 }
@@ -287,24 +207,20 @@ const file_proto_auth_staff_staff_proto_rawDesc = "" +
 	"\n" +
 	"\x1cproto/auth/staff/staff.proto\x12\tstaffauth\".\n" +
 	"\x16GetStaffByEmailRequest\x12\x14\n" +
-	"\x05email\x18\x01 \x01(\tR\x05email\"0\n" +
-	"\x13GetStaffByIDRequest\x12\x19\n" +
-	"\bstaff_id\x18\x01 \x01(\x04R\astaffId\"\xb1\x01\n" +
-	"\vStaffRecord\x12\x19\n" +
-	"\bstaff_id\x18\x01 \x01(\x04R\astaffId\x12\x14\n" +
+	"\x05email\x18\x01 \x01(\tR\x05email\"%\n" +
+	"\x13GetStaffByIDRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x04R\x02id\"\xc4\x01\n" +
+	"\x11StaffAuthResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x14\n" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x1b\n" +
-	"\tfull_name\x18\x03 \x01(\tR\bfullName\x12\x12\n" +
-	"\x04role\x18\x04 \x01(\tR\x04role\x12\x1b\n" +
-	"\tis_active\x18\x05 \x01(\bR\bisActive\x12#\n" +
-	"\rpassword_hash\x18\x06 \x01(\tR\fpasswordHash\"2\n" +
-	"\x15MarkStaffLoginRequest\x12\x19\n" +
-	"\bstaff_id\x18\x01 \x01(\x04R\astaffId\"(\n" +
-	"\x16MarkStaffLoginResponse\x12\x0e\n" +
-	"\x02ok\x18\x01 \x01(\bR\x02ok2\x84\x02\n" +
-	"\x15StaffDirectoryService\x12L\n" +
-	"\x0fGetStaffByEmail\x12!.staffauth.GetStaffByEmailRequest\x1a\x16.staffauth.StaffRecord\x12F\n" +
-	"\fGetStaffByID\x12\x1e.staffauth.GetStaffByIDRequest\x1a\x16.staffauth.StaffRecord\x12U\n" +
-	"\x0eMarkStaffLogin\x12 .staffauth.MarkStaffLoginRequest\x1a!.staffauth.MarkStaffLoginResponseB1Z/github.com/InBitGT/proto-definitions/auth/staffb\x06proto3"
+	"\tfull_name\x18\x03 \x01(\tR\bfullName\x12#\n" +
+	"\rpassword_hash\x18\x04 \x01(\tR\fpasswordHash\x12\x12\n" +
+	"\x04role\x18\x05 \x01(\tR\x04role\x12\x1b\n" +
+	"\tis_active\x18\x06 \x01(\bR\bisActive\x12\x16\n" +
+	"\x06status\x18\a \x01(\bR\x06status2\xb0\x01\n" +
+	"\fStaffService\x12R\n" +
+	"\x0fGetStaffByEmail\x12!.staffauth.GetStaffByEmailRequest\x1a\x1c.staffauth.StaffAuthResponse\x12L\n" +
+	"\fGetStaffByID\x12\x1e.staffauth.GetStaffByIDRequest\x1a\x1c.staffauth.StaffAuthResponseB1Z/github.com/InBitGT/proto-definitions/auth/staffb\x06proto3"
 
 var (
 	file_proto_auth_staff_staff_proto_rawDescOnce sync.Once
@@ -318,23 +234,19 @@ func file_proto_auth_staff_staff_proto_rawDescGZIP() []byte {
 	return file_proto_auth_staff_staff_proto_rawDescData
 }
 
-var file_proto_auth_staff_staff_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_proto_auth_staff_staff_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_proto_auth_staff_staff_proto_goTypes = []any{
 	(*GetStaffByEmailRequest)(nil), // 0: staffauth.GetStaffByEmailRequest
 	(*GetStaffByIDRequest)(nil),    // 1: staffauth.GetStaffByIDRequest
-	(*StaffRecord)(nil),            // 2: staffauth.StaffRecord
-	(*MarkStaffLoginRequest)(nil),  // 3: staffauth.MarkStaffLoginRequest
-	(*MarkStaffLoginResponse)(nil), // 4: staffauth.MarkStaffLoginResponse
+	(*StaffAuthResponse)(nil),      // 2: staffauth.StaffAuthResponse
 }
 var file_proto_auth_staff_staff_proto_depIdxs = []int32{
-	0, // 0: staffauth.StaffDirectoryService.GetStaffByEmail:input_type -> staffauth.GetStaffByEmailRequest
-	1, // 1: staffauth.StaffDirectoryService.GetStaffByID:input_type -> staffauth.GetStaffByIDRequest
-	3, // 2: staffauth.StaffDirectoryService.MarkStaffLogin:input_type -> staffauth.MarkStaffLoginRequest
-	2, // 3: staffauth.StaffDirectoryService.GetStaffByEmail:output_type -> staffauth.StaffRecord
-	2, // 4: staffauth.StaffDirectoryService.GetStaffByID:output_type -> staffauth.StaffRecord
-	4, // 5: staffauth.StaffDirectoryService.MarkStaffLogin:output_type -> staffauth.MarkStaffLoginResponse
-	3, // [3:6] is the sub-list for method output_type
-	0, // [0:3] is the sub-list for method input_type
+	0, // 0: staffauth.StaffService.GetStaffByEmail:input_type -> staffauth.GetStaffByEmailRequest
+	1, // 1: staffauth.StaffService.GetStaffByID:input_type -> staffauth.GetStaffByIDRequest
+	2, // 2: staffauth.StaffService.GetStaffByEmail:output_type -> staffauth.StaffAuthResponse
+	2, // 3: staffauth.StaffService.GetStaffByID:output_type -> staffauth.StaffAuthResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -351,7 +263,7 @@ func file_proto_auth_staff_staff_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_auth_staff_staff_proto_rawDesc), len(file_proto_auth_staff_staff_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

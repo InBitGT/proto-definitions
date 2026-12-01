@@ -4,10 +4,9 @@ package staffauth;
 
 option go_package = "github.com/InBitGT/proto-definitions/auth/staff";
 
-service StaffDirectoryService {
-  rpc GetStaffByEmail (GetStaffByEmailRequest) returns (StaffRecord);
-  rpc GetStaffByID (GetStaffByIDRequest) returns (StaffRecord);
-  rpc MarkStaffLogin (MarkStaffLoginRequest) returns (MarkStaffLoginResponse);
+service StaffService {
+  rpc GetStaffByEmail (GetStaffByEmailRequest) returns (StaffAuthResponse);
+  rpc GetStaffByID (GetStaffByIDRequest) returns (StaffAuthResponse);
 }
 
 message GetStaffByEmailRequest {
@@ -15,22 +14,15 @@ message GetStaffByEmailRequest {
 }
 
 message GetStaffByIDRequest {
-  uint64 staff_id = 1;
+  uint64 id = 1;
 }
 
-message StaffRecord {
-  uint64 staff_id      = 1;
+message StaffAuthResponse {
+  uint64 id            = 1;
   string email         = 2;
   string full_name     = 3;
-  string role          = 4;
-  bool   is_active     = 5;
-  string password_hash = 6;
-}
-
-message MarkStaffLoginRequest {
-  uint64 staff_id = 1;
-}
-
-message MarkStaffLoginResponse {
-  bool ok = 1;
+  string password_hash = 4;
+  string role          = 5;
+  bool   is_active     = 6;
+  bool   status        = 7;
 }

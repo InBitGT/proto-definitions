@@ -19,177 +19,139 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	StaffDirectoryService_GetStaffByEmail_FullMethodName = "/staffauth.StaffDirectoryService/GetStaffByEmail"
-	StaffDirectoryService_GetStaffByID_FullMethodName    = "/staffauth.StaffDirectoryService/GetStaffByID"
-	StaffDirectoryService_MarkStaffLogin_FullMethodName  = "/staffauth.StaffDirectoryService/MarkStaffLogin"
+	StaffService_GetStaffByEmail_FullMethodName = "/staffauth.StaffService/GetStaffByEmail"
+	StaffService_GetStaffByID_FullMethodName    = "/staffauth.StaffService/GetStaffByID"
 )
 
-// StaffDirectoryServiceClient is the client API for StaffDirectoryService service.
+// StaffServiceClient is the client API for StaffService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type StaffDirectoryServiceClient interface {
-	GetStaffByEmail(ctx context.Context, in *GetStaffByEmailRequest, opts ...grpc.CallOption) (*StaffRecord, error)
-	GetStaffByID(ctx context.Context, in *GetStaffByIDRequest, opts ...grpc.CallOption) (*StaffRecord, error)
-	MarkStaffLogin(ctx context.Context, in *MarkStaffLoginRequest, opts ...grpc.CallOption) (*MarkStaffLoginResponse, error)
+type StaffServiceClient interface {
+	GetStaffByEmail(ctx context.Context, in *GetStaffByEmailRequest, opts ...grpc.CallOption) (*StaffAuthResponse, error)
+	GetStaffByID(ctx context.Context, in *GetStaffByIDRequest, opts ...grpc.CallOption) (*StaffAuthResponse, error)
 }
 
-type staffDirectoryServiceClient struct {
+type staffServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
-func NewStaffDirectoryServiceClient(cc grpc.ClientConnInterface) StaffDirectoryServiceClient {
-	return &staffDirectoryServiceClient{cc}
+func NewStaffServiceClient(cc grpc.ClientConnInterface) StaffServiceClient {
+	return &staffServiceClient{cc}
 }
 
-func (c *staffDirectoryServiceClient) GetStaffByEmail(ctx context.Context, in *GetStaffByEmailRequest, opts ...grpc.CallOption) (*StaffRecord, error) {
+func (c *staffServiceClient) GetStaffByEmail(ctx context.Context, in *GetStaffByEmailRequest, opts ...grpc.CallOption) (*StaffAuthResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(StaffRecord)
-	err := c.cc.Invoke(ctx, StaffDirectoryService_GetStaffByEmail_FullMethodName, in, out, cOpts...)
+	out := new(StaffAuthResponse)
+	err := c.cc.Invoke(ctx, StaffService_GetStaffByEmail_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *staffDirectoryServiceClient) GetStaffByID(ctx context.Context, in *GetStaffByIDRequest, opts ...grpc.CallOption) (*StaffRecord, error) {
+func (c *staffServiceClient) GetStaffByID(ctx context.Context, in *GetStaffByIDRequest, opts ...grpc.CallOption) (*StaffAuthResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(StaffRecord)
-	err := c.cc.Invoke(ctx, StaffDirectoryService_GetStaffByID_FullMethodName, in, out, cOpts...)
+	out := new(StaffAuthResponse)
+	err := c.cc.Invoke(ctx, StaffService_GetStaffByID_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *staffDirectoryServiceClient) MarkStaffLogin(ctx context.Context, in *MarkStaffLoginRequest, opts ...grpc.CallOption) (*MarkStaffLoginResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MarkStaffLoginResponse)
-	err := c.cc.Invoke(ctx, StaffDirectoryService_MarkStaffLogin_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// StaffDirectoryServiceServer is the server API for StaffDirectoryService service.
-// All implementations must embed UnimplementedStaffDirectoryServiceServer
+// StaffServiceServer is the server API for StaffService service.
+// All implementations must embed UnimplementedStaffServiceServer
 // for forward compatibility.
-type StaffDirectoryServiceServer interface {
-	GetStaffByEmail(context.Context, *GetStaffByEmailRequest) (*StaffRecord, error)
-	GetStaffByID(context.Context, *GetStaffByIDRequest) (*StaffRecord, error)
-	MarkStaffLogin(context.Context, *MarkStaffLoginRequest) (*MarkStaffLoginResponse, error)
-	mustEmbedUnimplementedStaffDirectoryServiceServer()
+type StaffServiceServer interface {
+	GetStaffByEmail(context.Context, *GetStaffByEmailRequest) (*StaffAuthResponse, error)
+	GetStaffByID(context.Context, *GetStaffByIDRequest) (*StaffAuthResponse, error)
+	mustEmbedUnimplementedStaffServiceServer()
 }
 
-// UnimplementedStaffDirectoryServiceServer must be embedded to have
+// UnimplementedStaffServiceServer must be embedded to have
 // forward compatible implementations.
 //
 // NOTE: this should be embedded by value instead of pointer to avoid a nil
 // pointer dereference when methods are called.
-type UnimplementedStaffDirectoryServiceServer struct{}
+type UnimplementedStaffServiceServer struct{}
 
-func (UnimplementedStaffDirectoryServiceServer) GetStaffByEmail(context.Context, *GetStaffByEmailRequest) (*StaffRecord, error) {
+func (UnimplementedStaffServiceServer) GetStaffByEmail(context.Context, *GetStaffByEmailRequest) (*StaffAuthResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetStaffByEmail not implemented")
 }
-func (UnimplementedStaffDirectoryServiceServer) GetStaffByID(context.Context, *GetStaffByIDRequest) (*StaffRecord, error) {
+func (UnimplementedStaffServiceServer) GetStaffByID(context.Context, *GetStaffByIDRequest) (*StaffAuthResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetStaffByID not implemented")
 }
-func (UnimplementedStaffDirectoryServiceServer) MarkStaffLogin(context.Context, *MarkStaffLoginRequest) (*MarkStaffLoginResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method MarkStaffLogin not implemented")
-}
-func (UnimplementedStaffDirectoryServiceServer) mustEmbedUnimplementedStaffDirectoryServiceServer() {}
-func (UnimplementedStaffDirectoryServiceServer) testEmbeddedByValue()                               {}
+func (UnimplementedStaffServiceServer) mustEmbedUnimplementedStaffServiceServer() {}
+func (UnimplementedStaffServiceServer) testEmbeddedByValue()                      {}
 
-// UnsafeStaffDirectoryServiceServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to StaffDirectoryServiceServer will
+// UnsafeStaffServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to StaffServiceServer will
 // result in compilation errors.
-type UnsafeStaffDirectoryServiceServer interface {
-	mustEmbedUnimplementedStaffDirectoryServiceServer()
+type UnsafeStaffServiceServer interface {
+	mustEmbedUnimplementedStaffServiceServer()
 }
 
-func RegisterStaffDirectoryServiceServer(s grpc.ServiceRegistrar, srv StaffDirectoryServiceServer) {
-	// If the following call panics, it indicates UnimplementedStaffDirectoryServiceServer was
+func RegisterStaffServiceServer(s grpc.ServiceRegistrar, srv StaffServiceServer) {
+	// If the following call panics, it indicates UnimplementedStaffServiceServer was
 	// embedded by pointer and is nil.  This will cause panics if an
 	// unimplemented method is ever invoked, so we test this at initialization
 	// time to prevent it from happening at runtime later due to I/O.
 	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
 		t.testEmbeddedByValue()
 	}
-	s.RegisterService(&StaffDirectoryService_ServiceDesc, srv)
+	s.RegisterService(&StaffService_ServiceDesc, srv)
 }
 
-func _StaffDirectoryService_GetStaffByEmail_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _StaffService_GetStaffByEmail_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetStaffByEmailRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(StaffDirectoryServiceServer).GetStaffByEmail(ctx, in)
+		return srv.(StaffServiceServer).GetStaffByEmail(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: StaffDirectoryService_GetStaffByEmail_FullMethodName,
+		FullMethod: StaffService_GetStaffByEmail_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(StaffDirectoryServiceServer).GetStaffByEmail(ctx, req.(*GetStaffByEmailRequest))
+		return srv.(StaffServiceServer).GetStaffByEmail(ctx, req.(*GetStaffByEmailRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _StaffDirectoryService_GetStaffByID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _StaffService_GetStaffByID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetStaffByIDRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(StaffDirectoryServiceServer).GetStaffByID(ctx, in)
+		return srv.(StaffServiceServer).GetStaffByID(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: StaffDirectoryService_GetStaffByID_FullMethodName,
+		FullMethod: StaffService_GetStaffByID_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(StaffDirectoryServiceServer).GetStaffByID(ctx, req.(*GetStaffByIDRequest))
+		return srv.(StaffServiceServer).GetStaffByID(ctx, req.(*GetStaffByIDRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _StaffDirectoryService_MarkStaffLogin_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MarkStaffLoginRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(StaffDirectoryServiceServer).MarkStaffLogin(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: StaffDirectoryService_MarkStaffLogin_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(StaffDirectoryServiceServer).MarkStaffLogin(ctx, req.(*MarkStaffLoginRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-// StaffDirectoryService_ServiceDesc is the grpc.ServiceDesc for StaffDirectoryService service.
+// StaffService_ServiceDesc is the grpc.ServiceDesc for StaffService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
-var StaffDirectoryService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "staffauth.StaffDirectoryService",
-	HandlerType: (*StaffDirectoryServiceServer)(nil),
+var StaffService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "staffauth.StaffService",
+	HandlerType: (*StaffServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
 			MethodName: "GetStaffByEmail",
-			Handler:    _StaffDirectoryService_GetStaffByEmail_Handler,
+			Handler:    _StaffService_GetStaffByEmail_Handler,
 		},
 		{
 			MethodName: "GetStaffByID",
-			Handler:    _StaffDirectoryService_GetStaffByID_Handler,
-		},
-		{
-			MethodName: "MarkStaffLogin",
-			Handler:    _StaffDirectoryService_MarkStaffLogin_Handler,
+			Handler:    _StaffService_GetStaffByID_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
