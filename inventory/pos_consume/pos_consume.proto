@@ -14,6 +14,7 @@ message ConsumeDirectProductLine {
   uint64 product_id         = 1;
   double quantity           = 2;
   uint64 unit_of_measure_id = 3; // ← nuevo: unidad en que se vende; 0 = unidad de inventario del producto
+  double weight             = 4; // ← nuevo: peso en libras; obligatorio solo si el producto es sells_by_weight
 }
 
 message ConsumeDirectProductRequest {

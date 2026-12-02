@@ -26,6 +26,7 @@ type ConsumeDirectProductLine struct {
 	ProductId       uint64                 `protobuf:"varint,1,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
 	Quantity        float64                `protobuf:"fixed64,2,opt,name=quantity,proto3" json:"quantity,omitempty"`
 	UnitOfMeasureId uint64                 `protobuf:"varint,3,opt,name=unit_of_measure_id,json=unitOfMeasureId,proto3" json:"unit_of_measure_id,omitempty"` // ← nuevo: unidad en que se vende; 0 = unidad de inventario del producto
+	Weight          float64                `protobuf:"fixed64,4,opt,name=weight,proto3" json:"weight,omitempty"`                                             // ← nuevo: peso en libras; obligatorio solo si el producto es sells_by_weight
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -77,6 +78,13 @@ func (x *ConsumeDirectProductLine) GetQuantity() float64 {
 func (x *ConsumeDirectProductLine) GetUnitOfMeasureId() uint64 {
 	if x != nil {
 		return x.UnitOfMeasureId
+	}
+	return 0
+}
+
+func (x *ConsumeDirectProductLine) GetWeight() float64 {
+	if x != nil {
+		return x.Weight
 	}
 	return 0
 }
@@ -788,12 +796,13 @@ var File_inventory_pos_consume_pos_consume_proto protoreflect.FileDescriptor
 
 const file_inventory_pos_consume_pos_consume_proto_rawDesc = "" +
 	"\n" +
-	"'inventory/pos_consume/pos_consume.proto\x12\x15inventory.pos_consume\"\x82\x01\n" +
+	"'inventory/pos_consume/pos_consume.proto\x12\x15inventory.pos_consume\"\x9a\x01\n" +
 	"\x18ConsumeDirectProductLine\x12\x1d\n" +
 	"\n" +
 	"product_id\x18\x01 \x01(\x04R\tproductId\x12\x1a\n" +
 	"\bquantity\x18\x02 \x01(\x01R\bquantity\x12+\n" +
-	"\x12unit_of_measure_id\x18\x03 \x01(\x04R\x0funitOfMeasureId\"\xea\x01\n" +
+	"\x12unit_of_measure_id\x18\x03 \x01(\x04R\x0funitOfMeasureId\x12\x16\n" +
+	"\x06weight\x18\x04 \x01(\x01R\x06weight\"\xea\x01\n" +
 	"\x1bConsumeDirectProductRequest\x12!\n" +
 	"\fwarehouse_id\x18\x01 \x01(\x04R\vwarehouseId\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\x04R\x06userId\x12!\n" +
