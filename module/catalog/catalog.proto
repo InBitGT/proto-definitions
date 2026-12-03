@@ -7,6 +7,10 @@ option go_package = "github.com/InBitGT/proto-definitions/module/catalog";
 service ModuleCatalogService {
   rpc GetPlanModules               (GetPlanModulesRequest)  returns (ModuleIDsResponse);
   rpc FilterModulesForBusinessType (FilterModulesRequest)   returns (FilterModulesResponse);
+
+  // Backoffice
+  rpc ListModules    (ListModulesRequest)    returns (ModuleListResponse);
+  rpc SetPlanModules (SetPlanModulesRequest) returns (ModuleIDsResponse);
 }
 
 message GetPlanModulesRequest {
@@ -27,4 +31,27 @@ message FilterModulesResponse {
   bool            success                = 1;
   repeated uint64 allowed_module_ids     = 2;
   repeated uint64 recommended_module_ids = 3;
+}
+
+// business_type_id = 0 lista todo el catálogo.
+message ListModulesRequest {
+  uint64 business_type_id = 1;
+}
+
+message Module {
+  uint64          id          = 1;
+  string          name        = 2;
+  string          description = 3;
+  string          icon        = 4;
+  string          path        = 5;
+  optional uint64 parent_id   = 6;
+}
+
+message ModuleListResponse {
+  repeated Module modules = 1;
+}
+
+message SetPlanModulesRequest {
+  uint64          plan_id    = 1;
+  repeated uint64 module_ids = 2;
 }

@@ -1,0 +1,217 @@
+syntax = "proto3";
+
+package subscription_admin;
+
+option go_package = "github.com/InBitGT/proto-definitions/payment/subscription_admin";
+
+import "proto/payment/plan_catalog/plan_catalog.proto";
+import "proto/payment/addon/addon.proto";
+
+// Operación de suscripciones desde el backoffice.
+service SubscriptionAdminService {
+  rpc ListSubscriptions      (ListSubscriptionsRequest) returns (SubscriptionPage);
+  rpc GetSubscriptionDetail  (SubscriptionIDRequest)    returns (SubscriptionDetail);
+  rpc GetSubscriptionHistory (SubscriptionIDRequest)    returns (SubscriptionHistoryList);
+  rpc SyncSubscription       (SubscriptionIDRequest)    returns (SubscriptionDetail);
+
+  rpc PreviewChangePlan  (ChangePlanRequest)         returns (ChangePlanPreview);
+  rpc ChangePlan         (ChangePlanRequest)         returns (SubscriptionDetail);
+  rpc PauseSubscription  (PauseSubscriptionRequest)  returns (SubscriptionDetail);
+  rpc ResumeSubscription (ResumeSubscriptionRequest) returns (SubscriptionDetail);
+  rpc CancelSubscription (CancelSubscriptionRequest) returns (SubscriptionDetail);
+
+  rpc ListSubscriptionAddons          (SubscriptionIDRequest)                  returns (SubscriptionAddonList);
+  rpc AddSubscriptionAddon            (AddSubscriptionAddonRequest)            returns (SubscriptionAddon);
+  rpc UpdateSubscriptionAddonQuantity (UpdateSubscriptionAddonQuantityRequest) returns (SubscriptionAddon);
+  rpc RemoveSubscriptionAddon         (RemoveSubscriptionAddonRequest)         returns (SubscriptionAddon);
+  rpc GetSubscriptionUsage            (SubscriptionIDRequest)                  returns (UsageList);
+
+  rpc ListTenantDeletions (ListTenantDeletionsRequest) returns (TenantDeletionList);
+}
+
+message SubscriptionIDRequest {
+  uint64 id = 1;
+}
+
+message Subscription {
+  uint64                 id                      = 1;
+  uint64                 tenant_id               = 2;
+  uint64                 plan_id                 = 3;
+  plan_catalog.Plan      plan                    = 4;
+  optional uint64        plan_price_id           = 5;
+  plan_catalog.PlanPrice plan_price              = 6;
+  optional uint64        scheduled_plan_price_id = 7;
+  string                 subscription_status     = 8;
+  string                 astarted_at             = 9;
+  string                 renew_at                = 10;
+  optional string        end_at                  = 11;
+  optional string        next_payment_attempt_at = 12;
+  optional string        trial_ends_at           = 13;
+  bool                   cancel_at_period_end    = 14;
+  optional string        cancel_reason           = 15;
+  optional string        data_deletion_at        = 16;
+  optional string        past_due_since          = 17;
+  bool                   status                  = 18;
+  string                 created_at              = 19;
+  string                 updated_at              = 20;
+}
+
+message GatewayInfo {
+  string gateway_status          = 1;
+  string card_brand              = 2;
+  string card_last4              = 3;
+  string next_payment_attempt_at = 4;
+}
+
+// gateway ausente = sin información de la pasarela.
+message SubscriptionDetail {
+  Subscription subscription = 1;
+  GatewayInfo  gateway      = 2;
+}
+
+message ListSubscriptionsRequest {
+  uint64          tenant_id           = 1;
+  uint64          plan_id             = 2;
+  repeated string subscription_status = 3;
+  int32           page                = 4;
+  int32           page_size           = 5;
+}
+
+message SubscriptionPage {
+  repeated Subscription data        = 1;
+  int32                 page        = 2;
+  int32                 page_size   = 3;
+  int64                 total       = 4;
+  int32                 total_pages = 5;
+}
+
+message SubscriptionHistory {
+  uint64          id                 = 1;
+  uint64          suscription_id     = 2;
+  optional string from_status        = 3;
+  optional string to_status          = 4;
+  optional uint64 from_plan_price_id = 5;
+  optional uint64 to_plan_price_id   = 6;
+  string          source             = 7;
+  optional uint64 event_id           = 8;
+  optional uint64 user_id            = 9;
+  optional string note               = 10;
+  string          created_at         = 11;
+}
+
+message SubscriptionHistoryList {
+  repeated SubscriptionHistory history = 1;
+}
+
+message ChangePlanRequest {
+  uint64 subscription_id = 1;
+  uint64 plan_price_id   = 2;
+  uint64 user_id         = 3;
+}
+
+message AddonRemoval {
+  uint64 addon_id = 1;
+  string name     = 2;
+  string reason   = 3;
+}
+
+message ChangePlanPreview {
+  uint64                subscription_id         = 1;
+  optional uint64       from_plan_price_id      = 2;
+  uint64                to_plan_price_id        = 3;
+  string                direction               = 4;
+  string                mode                    = 5;
+  int64                 amount_due_now_in_cents = 6;
+  string                currency                = 7;
+  string                next_payment_at         = 8;
+  repeated AddonRemoval addons_to_remove        = 9;
+}
+
+message PauseSubscriptionRequest {
+  uint64 subscription_id = 1;
+  string resumes_on      = 2;
+  uint64 user_id         = 3;
+}
+
+message ResumeSubscriptionRequest {
+  uint64 subscription_id = 1;
+  uint64 user_id         = 2;
+}
+
+message CancelSubscriptionRequest {
+  uint64 subscription_id = 1;
+  string reason          = 2;
+  uint64 user_id         = 3;
+  bool   immediate       = 4;
+  bool   force           = 5;
+}
+
+message SubscriptionAddon {
+  uint64           id             = 1;
+  uint64           suscription_id = 2;
+  uint64           addon_id       = 3;
+  addon.Addon      addon          = 4;
+  uint64           addon_price_id = 5;
+  addon.AddonPrice addon_price    = 6;
+  optional uint64  module_id      = 7;
+  int32            quantity       = 8;
+  string           addon_status   = 9;
+  optional string  started_at     = 10;
+  optional string  ends_at        = 11;
+  optional string  last_error     = 12;
+  string           created_at     = 13;
+  string           updated_at     = 14;
+}
+
+message SubscriptionAddonList {
+  repeated SubscriptionAddon addons = 1;
+}
+
+message AddSubscriptionAddonRequest {
+  uint64 subscription_id = 1;
+  uint64 addon_price_id  = 2;
+  int32  quantity        = 3;
+  uint64 user_id         = 4;
+}
+
+message UpdateSubscriptionAddonQuantityRequest {
+  uint64 subscription_id = 1;
+  uint64 addon_id        = 2;
+  int32  quantity        = 3;
+  uint64 user_id         = 4;
+}
+
+message RemoveSubscriptionAddonRequest {
+  uint64 subscription_id = 1;
+  uint64 addon_id        = 2;
+  uint64 user_id         = 3;
+}
+
+message UsageItem {
+  string limit_key  = 1;
+  int64  plan_value = 2;
+  int64  extra      = 3;
+  int64  max_value  = 4;
+  int64  used       = 5;
+  bool   unlimited  = 6;
+}
+
+message UsageList {
+  repeated UsageItem items = 1;
+}
+
+message ListTenantDeletionsRequest {
+  repeated string deletion_status = 1;
+}
+
+message TenantDeletion {
+  uint64          tenant_id        = 1;
+  string          data_deletion_at = 2;
+  optional string deletion_status  = 3;
+  optional string last_error       = 4;
+  optional string data_deleted_at  = 5;
+}
+
+message TenantDeletionList {
+  repeated TenantDeletion deletions = 1;
+}

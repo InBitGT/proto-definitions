@@ -1,0 +1,160 @@
+syntax = "proto3";
+
+package plan_catalog;
+
+option go_package = "github.com/InBitGT/proto-definitions/payment/plan_catalog";
+
+// Catálogo de planes administrado desde el backoffice.
+service PlanCatalogService {
+  rpc CreatePlan           (CreatePlanRequest)           returns (Plan);
+  rpc ListPlans            (ListPlansRequest)            returns (PlanPage);
+  rpc GetPlan              (PlanIDRequest)               returns (Plan);
+  rpc UpdatePlan           (UpdatePlanRequest)           returns (Plan);
+  rpc DeletePlan           (PlanIDRequest)               returns (OperationResponse);
+  rpc SetPlanLimits        (SetPlanLimitsRequest)        returns (Plan);
+  rpc SetPlanBusinessTypes (SetPlanBusinessTypesRequest) returns (Plan);
+
+  rpc AddPlanPrice          (AddPlanPriceRequest)          returns (PlanPrice);
+  rpc UpdatePlanPrice       (UpdatePlanPriceRequest)       returns (PlanPrice);
+  rpc SyncPlanPrice         (PlanPriceIDRequest)           returns (PlanPrice);
+  rpc ArchivePlanPrice      (PlanPriceIDRequest)           returns (PlanPrice);
+  rpc SyncPendingPlanPrices (SyncPendingPlanPricesRequest) returns (SyncPendingResponse);
+}
+
+message PlanIDRequest {
+  uint64 id = 1;
+}
+
+message PlanPriceIDRequest {
+  uint64 id = 1;
+}
+
+message OperationResponse {
+  bool success = 1;
+}
+
+message PlanPrice {
+  uint64          id                                    = 1;
+  uint64          plan_id                               = 2;
+  string          currency                              = 3;
+  int64           amount_in_cents                       = 4;
+  string          billing_interval                      = 5;
+  int32           billing_interval_count                = 6;
+  optional string free_trial_interval                   = 7;
+  optional int32  free_trial_interval_count             = 8;
+  optional int32  billing_cycle_anchor_day              = 9;
+  optional string first_charge_mode                     = 10;
+  optional int32  periods_before_allowed_to_cancel      = 11;
+  optional int32  periods_before_automatic_cancellation = 12;
+  string          sync_status                           = 13;
+  optional string sync_error                            = 14;
+  bool            is_sellable                           = 15;
+  string          created_at                            = 16;
+  string          updated_at                            = 17;
+}
+
+message PlanLimit {
+  uint64         id        = 1;
+  uint64         plan_id   = 2;
+  string         limit_key = 3;
+  optional int32 max_value = 4;
+}
+
+message Plan {
+  uint64             id                = 1;
+  optional string    code              = 2;
+  string             name              = 3;
+  string             price             = 4;
+  string             description       = 5;
+  bool               is_public         = 6;
+  int32              sort_order        = 7;
+  repeated PlanPrice prices            = 8;
+  repeated PlanLimit limits            = 9;
+  bool               status            = 10;
+  string             created_at        = 11;
+  string             updated_at        = 12;
+  repeated uint64    business_type_ids = 13;
+}
+
+message PlanPage {
+  repeated Plan data        = 1;
+  int32         page        = 2;
+  int32         page_size   = 3;
+  int64         total       = 4;
+  int32         total_pages = 5;
+}
+
+// Los enteros en 0 o strings vacíos significan "no enviado".
+message PlanPriceInput {
+  int64  amount_in_cents                       = 1;
+  string currency                              = 2;
+  string billing_interval                      = 3;
+  int32  billing_interval_count                = 4;
+  string free_trial_interval                   = 5;
+  int32  free_trial_interval_count             = 6;
+  int32  billing_cycle_anchor_day              = 7;
+  string first_charge_mode                     = 8;
+  int32  periods_before_allowed_to_cancel      = 9;
+  int32  periods_before_automatic_cancellation = 10;
+}
+
+message PlanLimitInput {
+  string         limit_key = 1;
+  optional int32 max_value = 2;
+}
+
+message CreatePlanRequest {
+  string                  code              = 1;
+  string                  name              = 2;
+  string                  description       = 3;
+  optional bool           is_public         = 4;
+  int32                   sort_order        = 5;
+  repeated PlanPriceInput prices            = 6;
+  repeated PlanLimitInput limits            = 7;
+  repeated uint64         business_type_ids = 8;
+}
+
+message ListPlansRequest {
+  string        search    = 1;
+  optional bool is_public = 2;
+  int32         page      = 3;
+  int32         page_size = 4;
+}
+
+message UpdatePlanRequest {
+  uint64          id          = 1;
+  optional string code        = 2;
+  optional string name        = 3;
+  optional string description = 4;
+  optional bool   is_public   = 5;
+  optional int32  sort_order  = 6;
+}
+
+message SetPlanLimitsRequest {
+  uint64                  plan_id = 1;
+  repeated PlanLimitInput limits  = 2;
+}
+
+message SetPlanBusinessTypesRequest {
+  uint64          plan_id           = 1;
+  repeated uint64 business_type_ids = 2;
+}
+
+message AddPlanPriceRequest {
+  uint64         plan_id = 1;
+  PlanPriceInput price   = 2;
+}
+
+message UpdatePlanPriceRequest {
+  uint64 id                       = 1;
+  int32  billing_cycle_anchor_day = 2;
+  string first_charge_mode        = 3;
+}
+
+message SyncPendingPlanPricesRequest {}
+
+message SyncPendingResponse {
+  int32              synced = 1;
+  int32              failed = 2;
+  repeated PlanPrice prices = 3;
+}

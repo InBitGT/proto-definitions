@@ -1,0 +1,176 @@
+syntax = "proto3";
+
+package billing_ops;
+
+option go_package = "github.com/InBitGT/proto-definitions/transaction/billing_ops";
+
+// Operación de cobros, webhooks y pasarela desde el backoffice.
+service BillingOpsService {
+  rpc ListWebhookEvents     (ListWebhookEventsRequest) returns (WebhookEventPage);
+  rpc GetWebhookEvent       (WebhookEventIDRequest)    returns (WebhookEvent);
+  rpc ReprocessWebhookEvent (WebhookEventIDRequest)    returns (WebhookEvent);
+  rpc GetWebhookAlerts      (GetWebhookAlertsRequest)  returns (AlertSummary);
+
+  rpc ListPayments       (ListPaymentsRequest)  returns (PaymentPage);
+  rpc GetPayment         (PaymentIDRequest)     returns (Payment);
+  rpc RefundPayment      (RefundPaymentRequest) returns (RefundPaymentResponse);
+  rpc ListPaymentRefunds (PaymentIDRequest)     returns (RefundList);
+  rpc ListDisputes       (ListDisputesRequest)  returns (DisputePage);
+
+  rpc GetRecurrenteHealth (RecurrenteHealthRequest) returns (RecurrenteHealth);
+}
+
+message WebhookEventIDRequest {
+  uint64 id = 1;
+}
+
+message PaymentIDRequest {
+  uint64 id = 1;
+}
+
+message WebhookEvent {
+  uint64          id                = 1;
+  string          svix_id           = 2;
+  string          event_type        = 3;
+  string          processing_status = 4;
+  string          forward_status    = 5;
+  int32           attempts          = 6;
+  optional string last_error        = 7;
+  string          received_at       = 8;
+  optional string processed_at      = 9;
+  // JSON crudo enviado por Recurrente; vacío en los listados.
+  string          payload_json      = 10;
+}
+
+message ListWebhookEventsRequest {
+  repeated string processing_status = 1;
+  repeated string forward_status    = 2;
+  string          event_type        = 3;
+  string          sort              = 4;
+  int32           page              = 5;
+  int32           page_size         = 6;
+}
+
+message WebhookEventPage {
+  repeated WebhookEvent data        = 1;
+  int32                 page        = 2;
+  int32                 page_size   = 3;
+  int64                 total       = 4;
+  int32                 total_pages = 5;
+}
+
+message GetWebhookAlertsRequest {}
+
+message AlertSummary {
+  int64 processing_failed = 1;
+  int64 forward_failed    = 2;
+  int64 exhausted         = 3;
+  int64 stuck             = 4;
+  int64 open_disputes     = 5;
+  int64 pending_alerts    = 6;
+}
+
+message Payment {
+  uint64          id                       = 1;
+  uint64          tenant_id                = 2;
+  uint64          subscription_id          = 3;
+  optional uint64 gateway_subscription_id  = 4;
+  string          recurrente_intent_id     = 5;
+  optional string recurrente_payment_id    = 6;
+  int64           amount_in_cents          = 7;
+  string          currency                 = 8;
+  string          payment_status           = 9;
+  optional string failure_reason           = 10;
+  optional string receipt_number           = 11;
+  optional string tax_invoice_url          = 12;
+  int64           refunded_amount_in_cents = 13;
+  optional string paid_at                  = 14;
+  string          created_at               = 15;
+}
+
+// from/to en formato YYYY-MM-DD; 0 o vacío = sin filtro.
+message ListPaymentsRequest {
+  uint64          tenant_id       = 1;
+  uint64          subscription_id = 2;
+  repeated string payment_status  = 3;
+  string          from            = 4;
+  string          to              = 5;
+  int32           page            = 6;
+  int32           page_size       = 7;
+}
+
+message PaymentPage {
+  repeated Payment data        = 1;
+  int32            page        = 2;
+  int32            page_size   = 3;
+  int64            total       = 4;
+  int32            total_pages = 5;
+}
+
+message RefundPaymentRequest {
+  uint64 payment_id      = 1;
+  int64  amount_in_cents = 2;
+  string reason          = 3;
+  uint64 user_id         = 4;
+  string idempotency_key = 5;
+}
+
+message Refund {
+  uint64          id                   = 1;
+  uint64          payment_id           = 2;
+  string          recurrente_refund_id = 3;
+  int64           amount_in_cents      = 4;
+  string          refund_status        = 5;
+  optional string failure_reason       = 6;
+  optional string reason               = 7;
+  optional uint64 user_id              = 8;
+  string          created_at           = 9;
+}
+
+message RefundPaymentResponse {
+  Refund  refund  = 1;
+  Payment payment = 2;
+}
+
+message RefundList {
+  repeated Refund refunds = 1;
+}
+
+message Dispute {
+  uint64          id                    = 1;
+  string          recurrente_dispute_id = 2;
+  optional uint64 payment_id            = 3;
+  optional uint64 tenant_id             = 4;
+  string          dispute_status        = 5;
+  string          reason                = 6;
+  optional string alerted_at            = 7;
+  string          created_at            = 8;
+  string          updated_at            = 9;
+}
+
+message ListDisputesRequest {
+  int32 page      = 1;
+  int32 page_size = 2;
+}
+
+message DisputePage {
+  repeated Dispute data        = 1;
+  int32            page        = 2;
+  int32            page_size   = 3;
+  int64            total       = 4;
+  int32            total_pages = 5;
+}
+
+message RecurrenteHealthRequest {
+  bool ping = 1;
+}
+
+message RecurrenteHealth {
+  string          app_env            = 1;
+  bool            production         = 2;
+  string          key_mode           = 3;
+  string          api_url            = 4;
+  bool            webhook_configured = 5;
+  optional string config_error       = 6;
+  optional string ping               = 7;
+}

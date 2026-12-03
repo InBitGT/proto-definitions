@@ -229,6 +229,231 @@ func (x *FilterModulesResponse) GetRecommendedModuleIds() []uint64 {
 	return nil
 }
 
+// business_type_id = 0 lista todo el catálogo.
+type ListModulesRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	BusinessTypeId uint64                 `protobuf:"varint,1,opt,name=business_type_id,json=businessTypeId,proto3" json:"business_type_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ListModulesRequest) Reset() {
+	*x = ListModulesRequest{}
+	mi := &file_proto_module_catalog_catalog_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListModulesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListModulesRequest) ProtoMessage() {}
+
+func (x *ListModulesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_module_catalog_catalog_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListModulesRequest.ProtoReflect.Descriptor instead.
+func (*ListModulesRequest) Descriptor() ([]byte, []int) {
+	return file_proto_module_catalog_catalog_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ListModulesRequest) GetBusinessTypeId() uint64 {
+	if x != nil {
+		return x.BusinessTypeId
+	}
+	return 0
+}
+
+type Module struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	Icon          string                 `protobuf:"bytes,4,opt,name=icon,proto3" json:"icon,omitempty"`
+	Path          string                 `protobuf:"bytes,5,opt,name=path,proto3" json:"path,omitempty"`
+	ParentId      *uint64                `protobuf:"varint,6,opt,name=parent_id,json=parentId,proto3,oneof" json:"parent_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Module) Reset() {
+	*x = Module{}
+	mi := &file_proto_module_catalog_catalog_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Module) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Module) ProtoMessage() {}
+
+func (x *Module) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_module_catalog_catalog_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Module.ProtoReflect.Descriptor instead.
+func (*Module) Descriptor() ([]byte, []int) {
+	return file_proto_module_catalog_catalog_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *Module) GetId() uint64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *Module) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Module) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *Module) GetIcon() string {
+	if x != nil {
+		return x.Icon
+	}
+	return ""
+}
+
+func (x *Module) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *Module) GetParentId() uint64 {
+	if x != nil && x.ParentId != nil {
+		return *x.ParentId
+	}
+	return 0
+}
+
+type ModuleListResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Modules       []*Module              `protobuf:"bytes,1,rep,name=modules,proto3" json:"modules,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ModuleListResponse) Reset() {
+	*x = ModuleListResponse{}
+	mi := &file_proto_module_catalog_catalog_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ModuleListResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ModuleListResponse) ProtoMessage() {}
+
+func (x *ModuleListResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_module_catalog_catalog_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ModuleListResponse.ProtoReflect.Descriptor instead.
+func (*ModuleListResponse) Descriptor() ([]byte, []int) {
+	return file_proto_module_catalog_catalog_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *ModuleListResponse) GetModules() []*Module {
+	if x != nil {
+		return x.Modules
+	}
+	return nil
+}
+
+type SetPlanModulesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PlanId        uint64                 `protobuf:"varint,1,opt,name=plan_id,json=planId,proto3" json:"plan_id,omitempty"`
+	ModuleIds     []uint64               `protobuf:"varint,2,rep,packed,name=module_ids,json=moduleIds,proto3" json:"module_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetPlanModulesRequest) Reset() {
+	*x = SetPlanModulesRequest{}
+	mi := &file_proto_module_catalog_catalog_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetPlanModulesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetPlanModulesRequest) ProtoMessage() {}
+
+func (x *SetPlanModulesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_module_catalog_catalog_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetPlanModulesRequest.ProtoReflect.Descriptor instead.
+func (*SetPlanModulesRequest) Descriptor() ([]byte, []int) {
+	return file_proto_module_catalog_catalog_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *SetPlanModulesRequest) GetPlanId() uint64 {
+	if x != nil {
+		return x.PlanId
+	}
+	return 0
+}
+
+func (x *SetPlanModulesRequest) GetModuleIds() []uint64 {
+	if x != nil {
+		return x.ModuleIds
+	}
+	return nil
+}
+
 var File_proto_module_catalog_catalog_proto protoreflect.FileDescriptor
 
 const file_proto_module_catalog_catalog_proto_rawDesc = "" +
@@ -247,10 +472,29 @@ const file_proto_module_catalog_catalog_proto_rawDesc = "" +
 	"\x15FilterModulesResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12,\n" +
 	"\x12allowed_module_ids\x18\x02 \x03(\x04R\x10allowedModuleIds\x124\n" +
-	"\x16recommended_module_ids\x18\x03 \x03(\x04R\x14recommendedModuleIds2\xc3\x01\n" +
+	"\x16recommended_module_ids\x18\x03 \x03(\x04R\x14recommendedModuleIds\">\n" +
+	"\x12ListModulesRequest\x12(\n" +
+	"\x10business_type_id\x18\x01 \x01(\x04R\x0ebusinessTypeId\"\xa6\x01\n" +
+	"\x06Module\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
+	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
+	"\x04icon\x18\x04 \x01(\tR\x04icon\x12\x12\n" +
+	"\x04path\x18\x05 \x01(\tR\x04path\x12 \n" +
+	"\tparent_id\x18\x06 \x01(\x04H\x00R\bparentId\x88\x01\x01B\f\n" +
+	"\n" +
+	"_parent_id\"?\n" +
+	"\x12ModuleListResponse\x12)\n" +
+	"\amodules\x18\x01 \x03(\v2\x0f.catalog.ModuleR\amodules\"O\n" +
+	"\x15SetPlanModulesRequest\x12\x17\n" +
+	"\aplan_id\x18\x01 \x01(\x04R\x06planId\x12\x1d\n" +
+	"\n" +
+	"module_ids\x18\x02 \x03(\x04R\tmoduleIds2\xda\x02\n" +
 	"\x14ModuleCatalogService\x12L\n" +
 	"\x0eGetPlanModules\x12\x1e.catalog.GetPlanModulesRequest\x1a\x1a.catalog.ModuleIDsResponse\x12]\n" +
-	"\x1cFilterModulesForBusinessType\x12\x1d.catalog.FilterModulesRequest\x1a\x1e.catalog.FilterModulesResponseB5Z3github.com/InBitGT/proto-definitions/module/catalogb\x06proto3"
+	"\x1cFilterModulesForBusinessType\x12\x1d.catalog.FilterModulesRequest\x1a\x1e.catalog.FilterModulesResponse\x12G\n" +
+	"\vListModules\x12\x1b.catalog.ListModulesRequest\x1a\x1b.catalog.ModuleListResponse\x12L\n" +
+	"\x0eSetPlanModules\x12\x1e.catalog.SetPlanModulesRequest\x1a\x1a.catalog.ModuleIDsResponseB5Z3github.com/InBitGT/proto-definitions/module/catalogb\x06proto3"
 
 var (
 	file_proto_module_catalog_catalog_proto_rawDescOnce sync.Once
@@ -264,23 +508,32 @@ func file_proto_module_catalog_catalog_proto_rawDescGZIP() []byte {
 	return file_proto_module_catalog_catalog_proto_rawDescData
 }
 
-var file_proto_module_catalog_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_proto_module_catalog_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_proto_module_catalog_catalog_proto_goTypes = []any{
 	(*GetPlanModulesRequest)(nil), // 0: catalog.GetPlanModulesRequest
 	(*ModuleIDsResponse)(nil),     // 1: catalog.ModuleIDsResponse
 	(*FilterModulesRequest)(nil),  // 2: catalog.FilterModulesRequest
 	(*FilterModulesResponse)(nil), // 3: catalog.FilterModulesResponse
+	(*ListModulesRequest)(nil),    // 4: catalog.ListModulesRequest
+	(*Module)(nil),                // 5: catalog.Module
+	(*ModuleListResponse)(nil),    // 6: catalog.ModuleListResponse
+	(*SetPlanModulesRequest)(nil), // 7: catalog.SetPlanModulesRequest
 }
 var file_proto_module_catalog_catalog_proto_depIdxs = []int32{
-	0, // 0: catalog.ModuleCatalogService.GetPlanModules:input_type -> catalog.GetPlanModulesRequest
-	2, // 1: catalog.ModuleCatalogService.FilterModulesForBusinessType:input_type -> catalog.FilterModulesRequest
-	1, // 2: catalog.ModuleCatalogService.GetPlanModules:output_type -> catalog.ModuleIDsResponse
-	3, // 3: catalog.ModuleCatalogService.FilterModulesForBusinessType:output_type -> catalog.FilterModulesResponse
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	5, // 0: catalog.ModuleListResponse.modules:type_name -> catalog.Module
+	0, // 1: catalog.ModuleCatalogService.GetPlanModules:input_type -> catalog.GetPlanModulesRequest
+	2, // 2: catalog.ModuleCatalogService.FilterModulesForBusinessType:input_type -> catalog.FilterModulesRequest
+	4, // 3: catalog.ModuleCatalogService.ListModules:input_type -> catalog.ListModulesRequest
+	7, // 4: catalog.ModuleCatalogService.SetPlanModules:input_type -> catalog.SetPlanModulesRequest
+	1, // 5: catalog.ModuleCatalogService.GetPlanModules:output_type -> catalog.ModuleIDsResponse
+	3, // 6: catalog.ModuleCatalogService.FilterModulesForBusinessType:output_type -> catalog.FilterModulesResponse
+	6, // 7: catalog.ModuleCatalogService.ListModules:output_type -> catalog.ModuleListResponse
+	1, // 8: catalog.ModuleCatalogService.SetPlanModules:output_type -> catalog.ModuleIDsResponse
+	5, // [5:9] is the sub-list for method output_type
+	1, // [1:5] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_proto_module_catalog_catalog_proto_init() }
@@ -288,13 +541,14 @@ func file_proto_module_catalog_catalog_proto_init() {
 	if File_proto_module_catalog_catalog_proto != nil {
 		return
 	}
+	file_proto_module_catalog_catalog_proto_msgTypes[5].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_module_catalog_catalog_proto_rawDesc), len(file_proto_module_catalog_catalog_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

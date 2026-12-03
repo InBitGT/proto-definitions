@@ -1,0 +1,115 @@
+syntax = "proto3";
+
+package addon;
+
+option go_package = "github.com/InBitGT/proto-definitions/payment/addon";
+
+// Catálogo de add-ons administrado desde el backoffice.
+service AddonService {
+  rpc CreateAddon       (CreateAddonRequest)   returns (Addon);
+  rpc ListAddons        (ListAddonsRequest)    returns (AddonPage);
+  rpc GetAddon          (AddonIDRequest)       returns (Addon);
+  rpc UpdateAddon       (UpdateAddonRequest)   returns (Addon);
+  rpc DeleteAddon       (AddonIDRequest)       returns (OperationResponse);
+  rpc AddAddonPrice     (AddAddonPriceRequest) returns (AddonPrice);
+  rpc SyncAddonPrice    (AddonPriceIDRequest)  returns (AddonPrice);
+  rpc ArchiveAddonPrice (AddonPriceIDRequest)  returns (AddonPrice);
+  rpc SetPlanAddons     (SetPlanAddonsRequest) returns (PlanAddonsResponse);
+}
+
+message AddonIDRequest {
+  uint64 id = 1;
+}
+
+message AddonPriceIDRequest {
+  uint64 id = 1;
+}
+
+message OperationResponse {
+  bool success = 1;
+}
+
+message AddonPrice {
+  uint64          id                     = 1;
+  uint64          addon_id               = 2;
+  string          currency               = 3;
+  int64           amount_in_cents        = 4;
+  string          billing_interval       = 5;
+  int32           billing_interval_count = 6;
+  string          sync_status            = 7;
+  optional string sync_error             = 8;
+  bool            is_sellable            = 9;
+  string          created_at             = 10;
+  string          updated_at             = 11;
+}
+
+message Addon {
+  uint64              id          = 1;
+  string              addon_kind  = 2;
+  optional uint64     module_id   = 3;
+  optional string     limit_key   = 4;
+  int32               unit_size   = 5;
+  string              name        = 6;
+  string              description = 7;
+  int32               sort_order  = 8;
+  repeated AddonPrice prices      = 9;
+  string              created_at  = 10;
+  string              updated_at  = 11;
+}
+
+message AddonPage {
+  repeated Addon data        = 1;
+  int32          page        = 2;
+  int32          page_size   = 3;
+  int64          total       = 4;
+  int32          total_pages = 5;
+}
+
+// Los enteros en 0 o strings vacíos significan "no enviado".
+message AddonPriceInput {
+  int64  amount_in_cents        = 1;
+  string currency               = 2;
+  string billing_interval       = 3;
+  int32  billing_interval_count = 4;
+}
+
+message CreateAddonRequest {
+  string                   addon_kind  = 1;
+  optional uint64          module_id   = 2;
+  string                   limit_key   = 3;
+  int32                    unit_size   = 4;
+  string                   name        = 5;
+  string                   description = 6;
+  int32                    sort_order  = 7;
+  repeated AddonPriceInput prices      = 8;
+}
+
+message ListAddonsRequest {
+  string search     = 1;
+  string addon_kind = 2;
+  int32  page       = 3;
+  int32  page_size  = 4;
+}
+
+message UpdateAddonRequest {
+  uint64          id          = 1;
+  optional string name        = 2;
+  optional string description = 3;
+  optional int32  sort_order  = 4;
+  optional int32  unit_size   = 5;
+}
+
+message AddAddonPriceRequest {
+  uint64          addon_id = 1;
+  AddonPriceInput price    = 2;
+}
+
+message SetPlanAddonsRequest {
+  uint64          plan_id   = 1;
+  repeated uint64 addon_ids = 2;
+}
+
+message PlanAddonsResponse {
+  uint64          plan_id   = 1;
+  repeated uint64 addon_ids = 2;
+}

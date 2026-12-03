@@ -21,6 +21,8 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	ModuleCatalogService_GetPlanModules_FullMethodName               = "/catalog.ModuleCatalogService/GetPlanModules"
 	ModuleCatalogService_FilterModulesForBusinessType_FullMethodName = "/catalog.ModuleCatalogService/FilterModulesForBusinessType"
+	ModuleCatalogService_ListModules_FullMethodName                  = "/catalog.ModuleCatalogService/ListModules"
+	ModuleCatalogService_SetPlanModules_FullMethodName               = "/catalog.ModuleCatalogService/SetPlanModules"
 )
 
 // ModuleCatalogServiceClient is the client API for ModuleCatalogService service.
@@ -29,6 +31,9 @@ const (
 type ModuleCatalogServiceClient interface {
 	GetPlanModules(ctx context.Context, in *GetPlanModulesRequest, opts ...grpc.CallOption) (*ModuleIDsResponse, error)
 	FilterModulesForBusinessType(ctx context.Context, in *FilterModulesRequest, opts ...grpc.CallOption) (*FilterModulesResponse, error)
+	// Backoffice
+	ListModules(ctx context.Context, in *ListModulesRequest, opts ...grpc.CallOption) (*ModuleListResponse, error)
+	SetPlanModules(ctx context.Context, in *SetPlanModulesRequest, opts ...grpc.CallOption) (*ModuleIDsResponse, error)
 }
 
 type moduleCatalogServiceClient struct {
@@ -59,12 +64,35 @@ func (c *moduleCatalogServiceClient) FilterModulesForBusinessType(ctx context.Co
 	return out, nil
 }
 
+func (c *moduleCatalogServiceClient) ListModules(ctx context.Context, in *ListModulesRequest, opts ...grpc.CallOption) (*ModuleListResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ModuleListResponse)
+	err := c.cc.Invoke(ctx, ModuleCatalogService_ListModules_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *moduleCatalogServiceClient) SetPlanModules(ctx context.Context, in *SetPlanModulesRequest, opts ...grpc.CallOption) (*ModuleIDsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ModuleIDsResponse)
+	err := c.cc.Invoke(ctx, ModuleCatalogService_SetPlanModules_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ModuleCatalogServiceServer is the server API for ModuleCatalogService service.
 // All implementations must embed UnimplementedModuleCatalogServiceServer
 // for forward compatibility.
 type ModuleCatalogServiceServer interface {
 	GetPlanModules(context.Context, *GetPlanModulesRequest) (*ModuleIDsResponse, error)
 	FilterModulesForBusinessType(context.Context, *FilterModulesRequest) (*FilterModulesResponse, error)
+	// Backoffice
+	ListModules(context.Context, *ListModulesRequest) (*ModuleListResponse, error)
+	SetPlanModules(context.Context, *SetPlanModulesRequest) (*ModuleIDsResponse, error)
 	mustEmbedUnimplementedModuleCatalogServiceServer()
 }
 
@@ -80,6 +108,12 @@ func (UnimplementedModuleCatalogServiceServer) GetPlanModules(context.Context, *
 }
 func (UnimplementedModuleCatalogServiceServer) FilterModulesForBusinessType(context.Context, *FilterModulesRequest) (*FilterModulesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method FilterModulesForBusinessType not implemented")
+}
+func (UnimplementedModuleCatalogServiceServer) ListModules(context.Context, *ListModulesRequest) (*ModuleListResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListModules not implemented")
+}
+func (UnimplementedModuleCatalogServiceServer) SetPlanModules(context.Context, *SetPlanModulesRequest) (*ModuleIDsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetPlanModules not implemented")
 }
 func (UnimplementedModuleCatalogServiceServer) mustEmbedUnimplementedModuleCatalogServiceServer() {}
 func (UnimplementedModuleCatalogServiceServer) testEmbeddedByValue()                              {}
@@ -138,6 +172,42 @@ func _ModuleCatalogService_FilterModulesForBusinessType_Handler(srv interface{},
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ModuleCatalogService_ListModules_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListModulesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ModuleCatalogServiceServer).ListModules(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ModuleCatalogService_ListModules_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ModuleCatalogServiceServer).ListModules(ctx, req.(*ListModulesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ModuleCatalogService_SetPlanModules_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetPlanModulesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ModuleCatalogServiceServer).SetPlanModules(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ModuleCatalogService_SetPlanModules_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ModuleCatalogServiceServer).SetPlanModules(ctx, req.(*SetPlanModulesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ModuleCatalogService_ServiceDesc is the grpc.ServiceDesc for ModuleCatalogService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -152,6 +222,14 @@ var ModuleCatalogService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "FilterModulesForBusinessType",
 			Handler:    _ModuleCatalogService_FilterModulesForBusinessType_Handler,
+		},
+		{
+			MethodName: "ListModules",
+			Handler:    _ModuleCatalogService_ListModules_Handler,
+		},
+		{
+			MethodName: "SetPlanModules",
+			Handler:    _ModuleCatalogService_SetPlanModules_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
