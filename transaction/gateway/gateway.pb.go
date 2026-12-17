@@ -686,6 +686,9 @@ type CreateCardCheckoutRequest struct {
 	OwnerUserId   uint64                 `protobuf:"varint,1,opt,name=owner_user_id,json=ownerUserId,proto3" json:"owner_user_id,omitempty"`
 	SuccessUrl    string                 `protobuf:"bytes,2,opt,name=success_url,json=successUrl,proto3" json:"success_url,omitempty"`
 	CancelUrl     string                 `protobuf:"bytes,3,opt,name=cancel_url,json=cancelUrl,proto3" json:"cancel_url,omitempty"`
+	Email         string                 `protobuf:"bytes,4,opt,name=email,proto3" json:"email,omitempty"`
+	FullName      string                 `protobuf:"bytes,5,opt,name=full_name,json=fullName,proto3" json:"full_name,omitempty"`
+	Nit           string                 `protobuf:"bytes,6,opt,name=nit,proto3" json:"nit,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -741,6 +744,255 @@ func (x *CreateCardCheckoutRequest) GetCancelUrl() string {
 	return ""
 }
 
+func (x *CreateCardCheckoutRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *CreateCardCheckoutRequest) GetFullName() string {
+	if x != nil {
+		return x.FullName
+	}
+	return ""
+}
+
+func (x *CreateCardCheckoutRequest) GetNit() string {
+	if x != nil {
+		return x.Nit
+	}
+	return ""
+}
+
+type BillingCustomerRef struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OwnerUserId   uint64                 `protobuf:"varint,1,opt,name=owner_user_id,json=ownerUserId,proto3" json:"owner_user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BillingCustomerRef) Reset() {
+	*x = BillingCustomerRef{}
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BillingCustomerRef) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BillingCustomerRef) ProtoMessage() {}
+
+func (x *BillingCustomerRef) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BillingCustomerRef.ProtoReflect.Descriptor instead.
+func (*BillingCustomerRef) Descriptor() ([]byte, []int) {
+	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *BillingCustomerRef) GetOwnerUserId() uint64 {
+	if x != nil {
+		return x.OwnerUserId
+	}
+	return 0
+}
+
+type UpdateBillingCustomerRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OwnerUserId   uint64                 `protobuf:"varint,1,opt,name=owner_user_id,json=ownerUserId,proto3" json:"owner_user_id,omitempty"`
+	Email         string                 `protobuf:"bytes,2,opt,name=email,proto3" json:"email,omitempty"`
+	FullName      string                 `protobuf:"bytes,3,opt,name=full_name,json=fullName,proto3" json:"full_name,omitempty"`
+	Nit           string                 `protobuf:"bytes,4,opt,name=nit,proto3" json:"nit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateBillingCustomerRequest) Reset() {
+	*x = UpdateBillingCustomerRequest{}
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateBillingCustomerRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateBillingCustomerRequest) ProtoMessage() {}
+
+func (x *UpdateBillingCustomerRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateBillingCustomerRequest.ProtoReflect.Descriptor instead.
+func (*UpdateBillingCustomerRequest) Descriptor() ([]byte, []int) {
+	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *UpdateBillingCustomerRequest) GetOwnerUserId() uint64 {
+	if x != nil {
+		return x.OwnerUserId
+	}
+	return 0
+}
+
+func (x *UpdateBillingCustomerRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *UpdateBillingCustomerRequest) GetFullName() string {
+	if x != nil {
+		return x.FullName
+	}
+	return ""
+}
+
+func (x *UpdateBillingCustomerRequest) GetNit() string {
+	if x != nil {
+		return x.Nit
+	}
+	return ""
+}
+
+type BillingCustomerResponse struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Success               bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	ErrorCode             string                 `protobuf:"bytes,2,opt,name=error_code,json=errorCode,proto3" json:"error_code,omitempty"`
+	ErrorMessage          string                 `protobuf:"bytes,3,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`
+	Exists                bool                   `protobuf:"varint,4,opt,name=exists,proto3" json:"exists,omitempty"`
+	HasRecurrenteCustomer bool                   `protobuf:"varint,5,opt,name=has_recurrente_customer,json=hasRecurrenteCustomer,proto3" json:"has_recurrente_customer,omitempty"`
+	Email                 string                 `protobuf:"bytes,6,opt,name=email,proto3" json:"email,omitempty"`
+	FullName              string                 `protobuf:"bytes,7,opt,name=full_name,json=fullName,proto3" json:"full_name,omitempty"`
+	Nit                   string                 `protobuf:"bytes,8,opt,name=nit,proto3" json:"nit,omitempty"`
+	CardBrand             string                 `protobuf:"bytes,9,opt,name=card_brand,json=cardBrand,proto3" json:"card_brand,omitempty"`
+	CardLast4             string                 `protobuf:"bytes,10,opt,name=card_last4,json=cardLast4,proto3" json:"card_last4,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *BillingCustomerResponse) Reset() {
+	*x = BillingCustomerResponse{}
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BillingCustomerResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BillingCustomerResponse) ProtoMessage() {}
+
+func (x *BillingCustomerResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BillingCustomerResponse.ProtoReflect.Descriptor instead.
+func (*BillingCustomerResponse) Descriptor() ([]byte, []int) {
+	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *BillingCustomerResponse) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+func (x *BillingCustomerResponse) GetErrorCode() string {
+	if x != nil {
+		return x.ErrorCode
+	}
+	return ""
+}
+
+func (x *BillingCustomerResponse) GetErrorMessage() string {
+	if x != nil {
+		return x.ErrorMessage
+	}
+	return ""
+}
+
+func (x *BillingCustomerResponse) GetExists() bool {
+	if x != nil {
+		return x.Exists
+	}
+	return false
+}
+
+func (x *BillingCustomerResponse) GetHasRecurrenteCustomer() bool {
+	if x != nil {
+		return x.HasRecurrenteCustomer
+	}
+	return false
+}
+
+func (x *BillingCustomerResponse) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *BillingCustomerResponse) GetFullName() string {
+	if x != nil {
+		return x.FullName
+	}
+	return ""
+}
+
+func (x *BillingCustomerResponse) GetNit() string {
+	if x != nil {
+		return x.Nit
+	}
+	return ""
+}
+
+func (x *BillingCustomerResponse) GetCardBrand() string {
+	if x != nil {
+		return x.CardBrand
+	}
+	return ""
+}
+
+func (x *BillingCustomerResponse) GetCardLast4() string {
+	if x != nil {
+		return x.CardLast4
+	}
+	return ""
+}
+
 type CheckoutResponse struct {
 	state                protoimpl.MessageState `protogen:"open.v1"`
 	Success              bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
@@ -756,7 +1008,7 @@ type CheckoutResponse struct {
 
 func (x *CheckoutResponse) Reset() {
 	*x = CheckoutResponse{}
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[8]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -768,7 +1020,7 @@ func (x *CheckoutResponse) String() string {
 func (*CheckoutResponse) ProtoMessage() {}
 
 func (x *CheckoutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[8]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -781,7 +1033,7 @@ func (x *CheckoutResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckoutResponse.ProtoReflect.Descriptor instead.
 func (*CheckoutResponse) Descriptor() ([]byte, []int) {
-	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{8}
+	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *CheckoutResponse) GetSuccess() bool {
@@ -845,7 +1097,7 @@ type SubscriptionChangeRequest struct {
 
 func (x *SubscriptionChangeRequest) Reset() {
 	*x = SubscriptionChangeRequest{}
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[9]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -857,7 +1109,7 @@ func (x *SubscriptionChangeRequest) String() string {
 func (*SubscriptionChangeRequest) ProtoMessage() {}
 
 func (x *SubscriptionChangeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[9]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -870,7 +1122,7 @@ func (x *SubscriptionChangeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscriptionChangeRequest.ProtoReflect.Descriptor instead.
 func (*SubscriptionChangeRequest) Descriptor() ([]byte, []int) {
-	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{9}
+	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *SubscriptionChangeRequest) GetSubscriptionId() uint64 {
@@ -916,7 +1168,7 @@ type PreviewResponse struct {
 
 func (x *PreviewResponse) Reset() {
 	*x = PreviewResponse{}
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[10]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -928,7 +1180,7 @@ func (x *PreviewResponse) String() string {
 func (*PreviewResponse) ProtoMessage() {}
 
 func (x *PreviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[10]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -941,7 +1193,7 @@ func (x *PreviewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewResponse.ProtoReflect.Descriptor instead.
 func (*PreviewResponse) Descriptor() ([]byte, []int) {
-	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{10}
+	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *PreviewResponse) GetSuccess() bool {
@@ -1005,7 +1257,7 @@ type ChangePlanRequest struct {
 
 func (x *ChangePlanRequest) Reset() {
 	*x = ChangePlanRequest{}
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[11]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1017,7 +1269,7 @@ func (x *ChangePlanRequest) String() string {
 func (*ChangePlanRequest) ProtoMessage() {}
 
 func (x *ChangePlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[11]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1030,7 +1282,7 @@ func (x *ChangePlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangePlanRequest.ProtoReflect.Descriptor instead.
 func (*ChangePlanRequest) Descriptor() ([]byte, []int) {
-	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{11}
+	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ChangePlanRequest) GetSubscriptionId() uint64 {
@@ -1072,7 +1324,7 @@ type SubscriptionItemRequest struct {
 
 func (x *SubscriptionItemRequest) Reset() {
 	*x = SubscriptionItemRequest{}
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[12]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1084,7 +1336,7 @@ func (x *SubscriptionItemRequest) String() string {
 func (*SubscriptionItemRequest) ProtoMessage() {}
 
 func (x *SubscriptionItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[12]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1097,7 +1349,7 @@ func (x *SubscriptionItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscriptionItemRequest.ProtoReflect.Descriptor instead.
 func (*SubscriptionItemRequest) Descriptor() ([]byte, []int) {
-	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{12}
+	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *SubscriptionItemRequest) GetSubscriptionId() uint64 {
@@ -1131,7 +1383,7 @@ type PauseSubscriptionRequest struct {
 
 func (x *PauseSubscriptionRequest) Reset() {
 	*x = PauseSubscriptionRequest{}
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[13]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1143,7 +1395,7 @@ func (x *PauseSubscriptionRequest) String() string {
 func (*PauseSubscriptionRequest) ProtoMessage() {}
 
 func (x *PauseSubscriptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[13]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1156,7 +1408,7 @@ func (x *PauseSubscriptionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PauseSubscriptionRequest.ProtoReflect.Descriptor instead.
 func (*PauseSubscriptionRequest) Descriptor() ([]byte, []int) {
-	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{13}
+	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *PauseSubscriptionRequest) GetSubscriptionId() uint64 {
@@ -1184,7 +1436,7 @@ type CancelSubscriptionRequest struct {
 
 func (x *CancelSubscriptionRequest) Reset() {
 	*x = CancelSubscriptionRequest{}
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[14]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1196,7 +1448,7 @@ func (x *CancelSubscriptionRequest) String() string {
 func (*CancelSubscriptionRequest) ProtoMessage() {}
 
 func (x *CancelSubscriptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[14]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1209,7 +1461,7 @@ func (x *CancelSubscriptionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelSubscriptionRequest.ProtoReflect.Descriptor instead.
 func (*CancelSubscriptionRequest) Descriptor() ([]byte, []int) {
-	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{14}
+	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *CancelSubscriptionRequest) GetSubscriptionId() uint64 {
@@ -1243,7 +1495,7 @@ type GatewaySubscriptionItem struct {
 
 func (x *GatewaySubscriptionItem) Reset() {
 	*x = GatewaySubscriptionItem{}
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[15]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1255,7 +1507,7 @@ func (x *GatewaySubscriptionItem) String() string {
 func (*GatewaySubscriptionItem) ProtoMessage() {}
 
 func (x *GatewaySubscriptionItem) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[15]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1268,7 +1520,7 @@ func (x *GatewaySubscriptionItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GatewaySubscriptionItem.ProtoReflect.Descriptor instead.
 func (*GatewaySubscriptionItem) Descriptor() ([]byte, []int) {
-	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{15}
+	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GatewaySubscriptionItem) GetPrice() *PriceRef {
@@ -1306,7 +1558,7 @@ type GatewaySubscriptionResponse struct {
 
 func (x *GatewaySubscriptionResponse) Reset() {
 	*x = GatewaySubscriptionResponse{}
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[16]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1318,7 +1570,7 @@ func (x *GatewaySubscriptionResponse) String() string {
 func (*GatewaySubscriptionResponse) ProtoMessage() {}
 
 func (x *GatewaySubscriptionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[16]
+	mi := &file_proto_transaction_gateway_gateway_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1331,7 +1583,7 @@ func (x *GatewaySubscriptionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GatewaySubscriptionResponse.ProtoReflect.Descriptor instead.
 func (*GatewaySubscriptionResponse) Descriptor() ([]byte, []int) {
-	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{16}
+	return file_proto_transaction_gateway_gateway_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *GatewaySubscriptionResponse) GetSuccess() bool {
@@ -1485,13 +1737,38 @@ const file_proto_transaction_gateway_gateway_proto_rawDesc = "" +
 	"\vsuccess_url\x18\b \x01(\tR\n" +
 	"successUrl\x12\x1d\n" +
 	"\n" +
-	"cancel_url\x18\t \x01(\tR\tcancelUrl\"\x7f\n" +
+	"cancel_url\x18\t \x01(\tR\tcancelUrl\"\xc4\x01\n" +
 	"\x19CreateCardCheckoutRequest\x12\"\n" +
 	"\rowner_user_id\x18\x01 \x01(\x04R\vownerUserId\x12\x1f\n" +
 	"\vsuccess_url\x18\x02 \x01(\tR\n" +
 	"successUrl\x12\x1d\n" +
 	"\n" +
-	"cancel_url\x18\x03 \x01(\tR\tcancelUrl\"\x98\x02\n" +
+	"cancel_url\x18\x03 \x01(\tR\tcancelUrl\x12\x14\n" +
+	"\x05email\x18\x04 \x01(\tR\x05email\x12\x1b\n" +
+	"\tfull_name\x18\x05 \x01(\tR\bfullName\x12\x10\n" +
+	"\x03nit\x18\x06 \x01(\tR\x03nit\"8\n" +
+	"\x12BillingCustomerRef\x12\"\n" +
+	"\rowner_user_id\x18\x01 \x01(\x04R\vownerUserId\"\x87\x01\n" +
+	"\x1cUpdateBillingCustomerRequest\x12\"\n" +
+	"\rowner_user_id\x18\x01 \x01(\x04R\vownerUserId\x12\x14\n" +
+	"\x05email\x18\x02 \x01(\tR\x05email\x12\x1b\n" +
+	"\tfull_name\x18\x03 \x01(\tR\bfullName\x12\x10\n" +
+	"\x03nit\x18\x04 \x01(\tR\x03nit\"\xca\x02\n" +
+	"\x17BillingCustomerResponse\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x1d\n" +
+	"\n" +
+	"error_code\x18\x02 \x01(\tR\terrorCode\x12#\n" +
+	"\rerror_message\x18\x03 \x01(\tR\ferrorMessage\x12\x16\n" +
+	"\x06exists\x18\x04 \x01(\bR\x06exists\x126\n" +
+	"\x17has_recurrente_customer\x18\x05 \x01(\bR\x15hasRecurrenteCustomer\x12\x14\n" +
+	"\x05email\x18\x06 \x01(\tR\x05email\x12\x1b\n" +
+	"\tfull_name\x18\a \x01(\tR\bfullName\x12\x10\n" +
+	"\x03nit\x18\b \x01(\tR\x03nit\x12\x1d\n" +
+	"\n" +
+	"card_brand\x18\t \x01(\tR\tcardBrand\x12\x1d\n" +
+	"\n" +
+	"card_last4\x18\n" +
+	" \x01(\tR\tcardLast4\"\x98\x02\n" +
 	"\x10CheckoutResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x1d\n" +
 	"\n" +
@@ -1563,12 +1840,15 @@ const file_proto_transaction_gateway_gateway_proto_rawDesc = "" +
 	"\x17CHANGE_MODE_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16CHANGE_MODE_NEXT_CYCLE\x10\x01\x12\x13\n" +
 	"\x0fCHANGE_MODE_NOW\x10\x02\x12\x1e\n" +
-	"\x1aCHANGE_MODE_NOW_AND_CHARGE\x10\x032\x86\t\n" +
+	"\x1aCHANGE_MODE_NOW_AND_CHARGE\x10\x032\xc1\n" +
+	"\n" +
 	"\x0eGatewayService\x12D\n" +
 	"\tSyncPrice\x12\x19.gateway.SyncPriceRequest\x1a\x1a.gateway.SyncPriceResponse\"\x00\x12F\n" +
 	"\fArchivePrice\x12\x1c.gateway.ArchivePriceRequest\x1a\x16.gateway.GatewayResult\"\x00\x12M\n" +
 	"\x0eCreateCheckout\x12\x1e.gateway.CreateCheckoutRequest\x1a\x19.gateway.CheckoutResponse\"\x00\x12U\n" +
-	"\x12CreateCardCheckout\x12\".gateway.CreateCardCheckoutRequest\x1a\x19.gateway.CheckoutResponse\"\x00\x12[\n" +
+	"\x12CreateCardCheckout\x12\".gateway.CreateCardCheckoutRequest\x1a\x19.gateway.CheckoutResponse\"\x00\x12U\n" +
+	"\x12GetBillingCustomer\x12\x1b.gateway.BillingCustomerRef\x1a .gateway.BillingCustomerResponse\"\x00\x12b\n" +
+	"\x15UpdateBillingCustomer\x12%.gateway.UpdateBillingCustomerRequest\x1a .gateway.BillingCustomerResponse\"\x00\x12[\n" +
 	"\x19PreviewSubscriptionChange\x12\".gateway.SubscriptionChangeRequest\x1a\x18.gateway.PreviewResponse\"\x00\x12B\n" +
 	"\n" +
 	"ChangePlan\x12\x1a.gateway.ChangePlanRequest\x1a\x16.gateway.GatewayResult\"\x00\x12Q\n" +
@@ -1594,27 +1874,30 @@ func file_proto_transaction_gateway_gateway_proto_rawDescGZIP() []byte {
 }
 
 var file_proto_transaction_gateway_gateway_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_proto_transaction_gateway_gateway_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_proto_transaction_gateway_gateway_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_proto_transaction_gateway_gateway_proto_goTypes = []any{
-	(PriceType)(0),                      // 0: gateway.PriceType
-	(ChangeMode)(0),                     // 1: gateway.ChangeMode
-	(*GatewayResult)(nil),               // 2: gateway.GatewayResult
-	(*SubscriptionRef)(nil),             // 3: gateway.SubscriptionRef
-	(*PriceRef)(nil),                    // 4: gateway.PriceRef
-	(*SyncPriceRequest)(nil),            // 5: gateway.SyncPriceRequest
-	(*SyncPriceResponse)(nil),           // 6: gateway.SyncPriceResponse
-	(*ArchivePriceRequest)(nil),         // 7: gateway.ArchivePriceRequest
-	(*CreateCheckoutRequest)(nil),       // 8: gateway.CreateCheckoutRequest
-	(*CreateCardCheckoutRequest)(nil),   // 9: gateway.CreateCardCheckoutRequest
-	(*CheckoutResponse)(nil),            // 10: gateway.CheckoutResponse
-	(*SubscriptionChangeRequest)(nil),   // 11: gateway.SubscriptionChangeRequest
-	(*PreviewResponse)(nil),             // 12: gateway.PreviewResponse
-	(*ChangePlanRequest)(nil),           // 13: gateway.ChangePlanRequest
-	(*SubscriptionItemRequest)(nil),     // 14: gateway.SubscriptionItemRequest
-	(*PauseSubscriptionRequest)(nil),    // 15: gateway.PauseSubscriptionRequest
-	(*CancelSubscriptionRequest)(nil),   // 16: gateway.CancelSubscriptionRequest
-	(*GatewaySubscriptionItem)(nil),     // 17: gateway.GatewaySubscriptionItem
-	(*GatewaySubscriptionResponse)(nil), // 18: gateway.GatewaySubscriptionResponse
+	(PriceType)(0),                       // 0: gateway.PriceType
+	(ChangeMode)(0),                      // 1: gateway.ChangeMode
+	(*GatewayResult)(nil),                // 2: gateway.GatewayResult
+	(*SubscriptionRef)(nil),              // 3: gateway.SubscriptionRef
+	(*PriceRef)(nil),                     // 4: gateway.PriceRef
+	(*SyncPriceRequest)(nil),             // 5: gateway.SyncPriceRequest
+	(*SyncPriceResponse)(nil),            // 6: gateway.SyncPriceResponse
+	(*ArchivePriceRequest)(nil),          // 7: gateway.ArchivePriceRequest
+	(*CreateCheckoutRequest)(nil),        // 8: gateway.CreateCheckoutRequest
+	(*CreateCardCheckoutRequest)(nil),    // 9: gateway.CreateCardCheckoutRequest
+	(*BillingCustomerRef)(nil),           // 10: gateway.BillingCustomerRef
+	(*UpdateBillingCustomerRequest)(nil), // 11: gateway.UpdateBillingCustomerRequest
+	(*BillingCustomerResponse)(nil),      // 12: gateway.BillingCustomerResponse
+	(*CheckoutResponse)(nil),             // 13: gateway.CheckoutResponse
+	(*SubscriptionChangeRequest)(nil),    // 14: gateway.SubscriptionChangeRequest
+	(*PreviewResponse)(nil),              // 15: gateway.PreviewResponse
+	(*ChangePlanRequest)(nil),            // 16: gateway.ChangePlanRequest
+	(*SubscriptionItemRequest)(nil),      // 17: gateway.SubscriptionItemRequest
+	(*PauseSubscriptionRequest)(nil),     // 18: gateway.PauseSubscriptionRequest
+	(*CancelSubscriptionRequest)(nil),    // 19: gateway.CancelSubscriptionRequest
+	(*GatewaySubscriptionItem)(nil),      // 20: gateway.GatewaySubscriptionItem
+	(*GatewaySubscriptionResponse)(nil),  // 21: gateway.GatewaySubscriptionResponse
 }
 var file_proto_transaction_gateway_gateway_proto_depIdxs = []int32{
 	0,  // 0: gateway.PriceRef.price_type:type_name -> gateway.PriceType
@@ -1628,37 +1911,41 @@ var file_proto_transaction_gateway_gateway_proto_depIdxs = []int32{
 	4,  // 8: gateway.SubscriptionItemRequest.item:type_name -> gateway.PriceRef
 	1,  // 9: gateway.SubscriptionItemRequest.mode:type_name -> gateway.ChangeMode
 	4,  // 10: gateway.GatewaySubscriptionItem.price:type_name -> gateway.PriceRef
-	17, // 11: gateway.GatewaySubscriptionResponse.items:type_name -> gateway.GatewaySubscriptionItem
+	20, // 11: gateway.GatewaySubscriptionResponse.items:type_name -> gateway.GatewaySubscriptionItem
 	5,  // 12: gateway.GatewayService.SyncPrice:input_type -> gateway.SyncPriceRequest
 	7,  // 13: gateway.GatewayService.ArchivePrice:input_type -> gateway.ArchivePriceRequest
 	8,  // 14: gateway.GatewayService.CreateCheckout:input_type -> gateway.CreateCheckoutRequest
 	9,  // 15: gateway.GatewayService.CreateCardCheckout:input_type -> gateway.CreateCardCheckoutRequest
-	11, // 16: gateway.GatewayService.PreviewSubscriptionChange:input_type -> gateway.SubscriptionChangeRequest
-	13, // 17: gateway.GatewayService.ChangePlan:input_type -> gateway.ChangePlanRequest
-	14, // 18: gateway.GatewayService.AddSubscriptionItem:input_type -> gateway.SubscriptionItemRequest
-	14, // 19: gateway.GatewayService.UpdateSubscriptionItem:input_type -> gateway.SubscriptionItemRequest
-	14, // 20: gateway.GatewayService.RemoveSubscriptionItem:input_type -> gateway.SubscriptionItemRequest
-	15, // 21: gateway.GatewayService.PauseSubscription:input_type -> gateway.PauseSubscriptionRequest
-	3,  // 22: gateway.GatewayService.ResumeSubscription:input_type -> gateway.SubscriptionRef
-	16, // 23: gateway.GatewayService.CancelSubscription:input_type -> gateway.CancelSubscriptionRequest
-	3,  // 24: gateway.GatewayService.GetGatewaySubscription:input_type -> gateway.SubscriptionRef
-	3,  // 25: gateway.GatewayService.SyncSubscription:input_type -> gateway.SubscriptionRef
-	6,  // 26: gateway.GatewayService.SyncPrice:output_type -> gateway.SyncPriceResponse
-	2,  // 27: gateway.GatewayService.ArchivePrice:output_type -> gateway.GatewayResult
-	10, // 28: gateway.GatewayService.CreateCheckout:output_type -> gateway.CheckoutResponse
-	10, // 29: gateway.GatewayService.CreateCardCheckout:output_type -> gateway.CheckoutResponse
-	12, // 30: gateway.GatewayService.PreviewSubscriptionChange:output_type -> gateway.PreviewResponse
-	2,  // 31: gateway.GatewayService.ChangePlan:output_type -> gateway.GatewayResult
-	2,  // 32: gateway.GatewayService.AddSubscriptionItem:output_type -> gateway.GatewayResult
-	2,  // 33: gateway.GatewayService.UpdateSubscriptionItem:output_type -> gateway.GatewayResult
-	2,  // 34: gateway.GatewayService.RemoveSubscriptionItem:output_type -> gateway.GatewayResult
-	2,  // 35: gateway.GatewayService.PauseSubscription:output_type -> gateway.GatewayResult
-	2,  // 36: gateway.GatewayService.ResumeSubscription:output_type -> gateway.GatewayResult
-	2,  // 37: gateway.GatewayService.CancelSubscription:output_type -> gateway.GatewayResult
-	18, // 38: gateway.GatewayService.GetGatewaySubscription:output_type -> gateway.GatewaySubscriptionResponse
-	18, // 39: gateway.GatewayService.SyncSubscription:output_type -> gateway.GatewaySubscriptionResponse
-	26, // [26:40] is the sub-list for method output_type
-	12, // [12:26] is the sub-list for method input_type
+	10, // 16: gateway.GatewayService.GetBillingCustomer:input_type -> gateway.BillingCustomerRef
+	11, // 17: gateway.GatewayService.UpdateBillingCustomer:input_type -> gateway.UpdateBillingCustomerRequest
+	14, // 18: gateway.GatewayService.PreviewSubscriptionChange:input_type -> gateway.SubscriptionChangeRequest
+	16, // 19: gateway.GatewayService.ChangePlan:input_type -> gateway.ChangePlanRequest
+	17, // 20: gateway.GatewayService.AddSubscriptionItem:input_type -> gateway.SubscriptionItemRequest
+	17, // 21: gateway.GatewayService.UpdateSubscriptionItem:input_type -> gateway.SubscriptionItemRequest
+	17, // 22: gateway.GatewayService.RemoveSubscriptionItem:input_type -> gateway.SubscriptionItemRequest
+	18, // 23: gateway.GatewayService.PauseSubscription:input_type -> gateway.PauseSubscriptionRequest
+	3,  // 24: gateway.GatewayService.ResumeSubscription:input_type -> gateway.SubscriptionRef
+	19, // 25: gateway.GatewayService.CancelSubscription:input_type -> gateway.CancelSubscriptionRequest
+	3,  // 26: gateway.GatewayService.GetGatewaySubscription:input_type -> gateway.SubscriptionRef
+	3,  // 27: gateway.GatewayService.SyncSubscription:input_type -> gateway.SubscriptionRef
+	6,  // 28: gateway.GatewayService.SyncPrice:output_type -> gateway.SyncPriceResponse
+	2,  // 29: gateway.GatewayService.ArchivePrice:output_type -> gateway.GatewayResult
+	13, // 30: gateway.GatewayService.CreateCheckout:output_type -> gateway.CheckoutResponse
+	13, // 31: gateway.GatewayService.CreateCardCheckout:output_type -> gateway.CheckoutResponse
+	12, // 32: gateway.GatewayService.GetBillingCustomer:output_type -> gateway.BillingCustomerResponse
+	12, // 33: gateway.GatewayService.UpdateBillingCustomer:output_type -> gateway.BillingCustomerResponse
+	15, // 34: gateway.GatewayService.PreviewSubscriptionChange:output_type -> gateway.PreviewResponse
+	2,  // 35: gateway.GatewayService.ChangePlan:output_type -> gateway.GatewayResult
+	2,  // 36: gateway.GatewayService.AddSubscriptionItem:output_type -> gateway.GatewayResult
+	2,  // 37: gateway.GatewayService.UpdateSubscriptionItem:output_type -> gateway.GatewayResult
+	2,  // 38: gateway.GatewayService.RemoveSubscriptionItem:output_type -> gateway.GatewayResult
+	2,  // 39: gateway.GatewayService.PauseSubscription:output_type -> gateway.GatewayResult
+	2,  // 40: gateway.GatewayService.ResumeSubscription:output_type -> gateway.GatewayResult
+	2,  // 41: gateway.GatewayService.CancelSubscription:output_type -> gateway.GatewayResult
+	21, // 42: gateway.GatewayService.GetGatewaySubscription:output_type -> gateway.GatewaySubscriptionResponse
+	21, // 43: gateway.GatewayService.SyncSubscription:output_type -> gateway.GatewaySubscriptionResponse
+	28, // [28:44] is the sub-list for method output_type
+	12, // [12:28] is the sub-list for method input_type
 	12, // [12:12] is the sub-list for extension type_name
 	12, // [12:12] is the sub-list for extension extendee
 	0,  // [0:12] is the sub-list for field type_name
@@ -1675,7 +1962,7 @@ func file_proto_transaction_gateway_gateway_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_transaction_gateway_gateway_proto_rawDesc), len(file_proto_transaction_gateway_gateway_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   17,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

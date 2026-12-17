@@ -23,6 +23,8 @@ const (
 	GatewayService_ArchivePrice_FullMethodName              = "/gateway.GatewayService/ArchivePrice"
 	GatewayService_CreateCheckout_FullMethodName            = "/gateway.GatewayService/CreateCheckout"
 	GatewayService_CreateCardCheckout_FullMethodName        = "/gateway.GatewayService/CreateCardCheckout"
+	GatewayService_GetBillingCustomer_FullMethodName        = "/gateway.GatewayService/GetBillingCustomer"
+	GatewayService_UpdateBillingCustomer_FullMethodName     = "/gateway.GatewayService/UpdateBillingCustomer"
 	GatewayService_PreviewSubscriptionChange_FullMethodName = "/gateway.GatewayService/PreviewSubscriptionChange"
 	GatewayService_ChangePlan_FullMethodName                = "/gateway.GatewayService/ChangePlan"
 	GatewayService_AddSubscriptionItem_FullMethodName       = "/gateway.GatewayService/AddSubscriptionItem"
@@ -52,6 +54,8 @@ type GatewayServiceClient interface {
 	// Alta y tarjeta (fase 3)
 	CreateCheckout(ctx context.Context, in *CreateCheckoutRequest, opts ...grpc.CallOption) (*CheckoutResponse, error)
 	CreateCardCheckout(ctx context.Context, in *CreateCardCheckoutRequest, opts ...grpc.CallOption) (*CheckoutResponse, error)
+	GetBillingCustomer(ctx context.Context, in *BillingCustomerRef, opts ...grpc.CallOption) (*BillingCustomerResponse, error)
+	UpdateBillingCustomer(ctx context.Context, in *UpdateBillingCustomerRequest, opts ...grpc.CallOption) (*BillingCustomerResponse, error)
 	// Cambios sobre una suscripción activa (fases 4 y 5)
 	PreviewSubscriptionChange(ctx context.Context, in *SubscriptionChangeRequest, opts ...grpc.CallOption) (*PreviewResponse, error)
 	ChangePlan(ctx context.Context, in *ChangePlanRequest, opts ...grpc.CallOption) (*GatewayResult, error)
@@ -108,6 +112,26 @@ func (c *gatewayServiceClient) CreateCardCheckout(ctx context.Context, in *Creat
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CheckoutResponse)
 	err := c.cc.Invoke(ctx, GatewayService_CreateCardCheckout_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gatewayServiceClient) GetBillingCustomer(ctx context.Context, in *BillingCustomerRef, opts ...grpc.CallOption) (*BillingCustomerResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BillingCustomerResponse)
+	err := c.cc.Invoke(ctx, GatewayService_GetBillingCustomer_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gatewayServiceClient) UpdateBillingCustomer(ctx context.Context, in *UpdateBillingCustomerRequest, opts ...grpc.CallOption) (*BillingCustomerResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BillingCustomerResponse)
+	err := c.cc.Invoke(ctx, GatewayService_UpdateBillingCustomer_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -231,6 +255,8 @@ type GatewayServiceServer interface {
 	// Alta y tarjeta (fase 3)
 	CreateCheckout(context.Context, *CreateCheckoutRequest) (*CheckoutResponse, error)
 	CreateCardCheckout(context.Context, *CreateCardCheckoutRequest) (*CheckoutResponse, error)
+	GetBillingCustomer(context.Context, *BillingCustomerRef) (*BillingCustomerResponse, error)
+	UpdateBillingCustomer(context.Context, *UpdateBillingCustomerRequest) (*BillingCustomerResponse, error)
 	// Cambios sobre una suscripción activa (fases 4 y 5)
 	PreviewSubscriptionChange(context.Context, *SubscriptionChangeRequest) (*PreviewResponse, error)
 	ChangePlan(context.Context, *ChangePlanRequest) (*GatewayResult, error)
@@ -264,6 +290,12 @@ func (UnimplementedGatewayServiceServer) CreateCheckout(context.Context, *Create
 }
 func (UnimplementedGatewayServiceServer) CreateCardCheckout(context.Context, *CreateCardCheckoutRequest) (*CheckoutResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateCardCheckout not implemented")
+}
+func (UnimplementedGatewayServiceServer) GetBillingCustomer(context.Context, *BillingCustomerRef) (*BillingCustomerResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetBillingCustomer not implemented")
+}
+func (UnimplementedGatewayServiceServer) UpdateBillingCustomer(context.Context, *UpdateBillingCustomerRequest) (*BillingCustomerResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateBillingCustomer not implemented")
 }
 func (UnimplementedGatewayServiceServer) PreviewSubscriptionChange(context.Context, *SubscriptionChangeRequest) (*PreviewResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method PreviewSubscriptionChange not implemented")
@@ -384,6 +416,42 @@ func _GatewayService_CreateCardCheckout_Handler(srv interface{}, ctx context.Con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(GatewayServiceServer).CreateCardCheckout(ctx, req.(*CreateCardCheckoutRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _GatewayService_GetBillingCustomer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BillingCustomerRef)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GatewayServiceServer).GetBillingCustomer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GatewayService_GetBillingCustomer_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GatewayServiceServer).GetBillingCustomer(ctx, req.(*BillingCustomerRef))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _GatewayService_UpdateBillingCustomer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateBillingCustomerRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GatewayServiceServer).UpdateBillingCustomer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GatewayService_UpdateBillingCustomer_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GatewayServiceServer).UpdateBillingCustomer(ctx, req.(*UpdateBillingCustomerRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -590,6 +658,14 @@ var GatewayService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateCardCheckout",
 			Handler:    _GatewayService_CreateCardCheckout_Handler,
+		},
+		{
+			MethodName: "GetBillingCustomer",
+			Handler:    _GatewayService_GetBillingCustomer_Handler,
+		},
+		{
+			MethodName: "UpdateBillingCustomer",
+			Handler:    _GatewayService_UpdateBillingCustomer_Handler,
 		},
 		{
 			MethodName: "PreviewSubscriptionChange",

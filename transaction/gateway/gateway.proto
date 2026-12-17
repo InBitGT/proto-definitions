@@ -17,6 +17,8 @@ service GatewayService {
   // Alta y tarjeta (fase 3)
   rpc CreateCheckout     (CreateCheckoutRequest)     returns (CheckoutResponse) {}
   rpc CreateCardCheckout (CreateCardCheckoutRequest) returns (CheckoutResponse) {}
+  rpc GetBillingCustomer    (BillingCustomerRef)           returns (BillingCustomerResponse) {}
+  rpc UpdateBillingCustomer (UpdateBillingCustomerRequest) returns (BillingCustomerResponse) {}
 
   // Cambios sobre una suscripción activa (fases 4 y 5)
   rpc PreviewSubscriptionChange (SubscriptionChangeRequest) returns (PreviewResponse) {}
@@ -119,6 +121,33 @@ message CreateCardCheckoutRequest {
   uint64 owner_user_id = 1;
   string success_url   = 2;
   string cancel_url    = 3;
+  string email         = 4;
+  string full_name     = 5;
+  string nit           = 6;
+}
+
+message BillingCustomerRef {
+  uint64 owner_user_id = 1;
+}
+
+message UpdateBillingCustomerRequest {
+  uint64 owner_user_id = 1;
+  string email         = 2;
+  string full_name     = 3;
+  string nit           = 4;
+}
+
+message BillingCustomerResponse {
+  bool   success                 = 1;
+  string error_code              = 2;
+  string error_message           = 3;
+  bool   exists                  = 4;
+  bool   has_recurrente_customer = 5;
+  string email                   = 6;
+  string full_name               = 7;
+  string nit                     = 8;
+  string card_brand              = 9;
+  string card_last4              = 10;
 }
 
 message CheckoutResponse {
