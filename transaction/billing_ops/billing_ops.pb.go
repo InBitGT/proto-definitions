@@ -1483,6 +1483,291 @@ func (x *RecurrenteHealth) GetPing() string {
 	return ""
 }
 
+// card: "with" | "without" | vacío = todas.
+type ListBillingCustomersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Search        string                 `protobuf:"bytes,1,opt,name=search,proto3" json:"search,omitempty"`
+	OwnerUserId   uint64                 `protobuf:"varint,2,opt,name=owner_user_id,json=ownerUserId,proto3" json:"owner_user_id,omitempty"`
+	TenantId      uint64                 `protobuf:"varint,3,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Card          string                 `protobuf:"bytes,4,opt,name=card,proto3" json:"card,omitempty"`
+	Page          int32                  `protobuf:"varint,5,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,6,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListBillingCustomersRequest) Reset() {
+	*x = ListBillingCustomersRequest{}
+	mi := &file_proto_transaction_billing_ops_billing_ops_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBillingCustomersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBillingCustomersRequest) ProtoMessage() {}
+
+func (x *ListBillingCustomersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_transaction_billing_ops_billing_ops_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBillingCustomersRequest.ProtoReflect.Descriptor instead.
+func (*ListBillingCustomersRequest) Descriptor() ([]byte, []int) {
+	return file_proto_transaction_billing_ops_billing_ops_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *ListBillingCustomersRequest) GetSearch() string {
+	if x != nil {
+		return x.Search
+	}
+	return ""
+}
+
+func (x *ListBillingCustomersRequest) GetOwnerUserId() uint64 {
+	if x != nil {
+		return x.OwnerUserId
+	}
+	return 0
+}
+
+func (x *ListBillingCustomersRequest) GetTenantId() uint64 {
+	if x != nil {
+		return x.TenantId
+	}
+	return 0
+}
+
+func (x *ListBillingCustomersRequest) GetCard() string {
+	if x != nil {
+		return x.Card
+	}
+	return ""
+}
+
+func (x *ListBillingCustomersRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListBillingCustomersRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type BillingCustomer struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	Id                   uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	OwnerUserId          uint64                 `protobuf:"varint,2,opt,name=owner_user_id,json=ownerUserId,proto3" json:"owner_user_id,omitempty"`
+	Email                string                 `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
+	FullName             string                 `protobuf:"bytes,4,opt,name=full_name,json=fullName,proto3" json:"full_name,omitempty"`
+	Nit                  string                 `protobuf:"bytes,5,opt,name=nit,proto3" json:"nit,omitempty"`
+	RecurrenteCustomerId *string                `protobuf:"bytes,6,opt,name=recurrente_customer_id,json=recurrenteCustomerId,proto3,oneof" json:"recurrente_customer_id,omitempty"`
+	CardBrand            *string                `protobuf:"bytes,7,opt,name=card_brand,json=cardBrand,proto3,oneof" json:"card_brand,omitempty"`
+	CardLast4            *string                `protobuf:"bytes,8,opt,name=card_last4,json=cardLast4,proto3,oneof" json:"card_last4,omitempty"`
+	TenantIds            []uint64               `protobuf:"varint,9,rep,packed,name=tenant_ids,json=tenantIds,proto3" json:"tenant_ids,omitempty"`
+	CreatedAt            string                 `protobuf:"bytes,10,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt            string                 `protobuf:"bytes,11,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *BillingCustomer) Reset() {
+	*x = BillingCustomer{}
+	mi := &file_proto_transaction_billing_ops_billing_ops_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BillingCustomer) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BillingCustomer) ProtoMessage() {}
+
+func (x *BillingCustomer) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_transaction_billing_ops_billing_ops_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BillingCustomer.ProtoReflect.Descriptor instead.
+func (*BillingCustomer) Descriptor() ([]byte, []int) {
+	return file_proto_transaction_billing_ops_billing_ops_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *BillingCustomer) GetId() uint64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *BillingCustomer) GetOwnerUserId() uint64 {
+	if x != nil {
+		return x.OwnerUserId
+	}
+	return 0
+}
+
+func (x *BillingCustomer) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *BillingCustomer) GetFullName() string {
+	if x != nil {
+		return x.FullName
+	}
+	return ""
+}
+
+func (x *BillingCustomer) GetNit() string {
+	if x != nil {
+		return x.Nit
+	}
+	return ""
+}
+
+func (x *BillingCustomer) GetRecurrenteCustomerId() string {
+	if x != nil && x.RecurrenteCustomerId != nil {
+		return *x.RecurrenteCustomerId
+	}
+	return ""
+}
+
+func (x *BillingCustomer) GetCardBrand() string {
+	if x != nil && x.CardBrand != nil {
+		return *x.CardBrand
+	}
+	return ""
+}
+
+func (x *BillingCustomer) GetCardLast4() string {
+	if x != nil && x.CardLast4 != nil {
+		return *x.CardLast4
+	}
+	return ""
+}
+
+func (x *BillingCustomer) GetTenantIds() []uint64 {
+	if x != nil {
+		return x.TenantIds
+	}
+	return nil
+}
+
+func (x *BillingCustomer) GetCreatedAt() string {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return ""
+}
+
+func (x *BillingCustomer) GetUpdatedAt() string {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return ""
+}
+
+type BillingCustomerPage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*BillingCustomer     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Total         int64                  `protobuf:"varint,4,opt,name=total,proto3" json:"total,omitempty"`
+	TotalPages    int32                  `protobuf:"varint,5,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BillingCustomerPage) Reset() {
+	*x = BillingCustomerPage{}
+	mi := &file_proto_transaction_billing_ops_billing_ops_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BillingCustomerPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BillingCustomerPage) ProtoMessage() {}
+
+func (x *BillingCustomerPage) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_transaction_billing_ops_billing_ops_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BillingCustomerPage.ProtoReflect.Descriptor instead.
+func (*BillingCustomerPage) Descriptor() ([]byte, []int) {
+	return file_proto_transaction_billing_ops_billing_ops_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *BillingCustomerPage) GetData() []*BillingCustomer {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *BillingCustomerPage) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *BillingCustomerPage) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *BillingCustomerPage) GetTotal() int64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *BillingCustomerPage) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
 var File_proto_transaction_billing_ops_billing_ops_proto protoreflect.FileDescriptor
 
 const file_proto_transaction_billing_ops_billing_ops_proto_rawDesc = "" +
@@ -1642,7 +1927,42 @@ const file_proto_transaction_billing_ops_billing_ops_proto_rawDesc = "" +
 	"\fconfig_error\x18\x06 \x01(\tH\x00R\vconfigError\x88\x01\x01\x12\x17\n" +
 	"\x04ping\x18\a \x01(\tH\x01R\x04ping\x88\x01\x01B\x0f\n" +
 	"\r_config_errorB\a\n" +
-	"\x05_ping2\xca\x06\n" +
+	"\x05_ping\"\xbb\x01\n" +
+	"\x1bListBillingCustomersRequest\x12\x16\n" +
+	"\x06search\x18\x01 \x01(\tR\x06search\x12\"\n" +
+	"\rowner_user_id\x18\x02 \x01(\x04R\vownerUserId\x12\x1b\n" +
+	"\ttenant_id\x18\x03 \x01(\x04R\btenantId\x12\x12\n" +
+	"\x04card\x18\x04 \x01(\tR\x04card\x12\x12\n" +
+	"\x04page\x18\x05 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x06 \x01(\x05R\bpageSize\"\xa3\x03\n" +
+	"\x0fBillingCustomer\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x04R\x02id\x12\"\n" +
+	"\rowner_user_id\x18\x02 \x01(\x04R\vownerUserId\x12\x14\n" +
+	"\x05email\x18\x03 \x01(\tR\x05email\x12\x1b\n" +
+	"\tfull_name\x18\x04 \x01(\tR\bfullName\x12\x10\n" +
+	"\x03nit\x18\x05 \x01(\tR\x03nit\x129\n" +
+	"\x16recurrente_customer_id\x18\x06 \x01(\tH\x00R\x14recurrenteCustomerId\x88\x01\x01\x12\"\n" +
+	"\n" +
+	"card_brand\x18\a \x01(\tH\x01R\tcardBrand\x88\x01\x01\x12\"\n" +
+	"\n" +
+	"card_last4\x18\b \x01(\tH\x02R\tcardLast4\x88\x01\x01\x12\x1d\n" +
+	"\n" +
+	"tenant_ids\x18\t \x03(\x04R\ttenantIds\x12\x1d\n" +
+	"\n" +
+	"created_at\x18\n" +
+	" \x01(\tR\tcreatedAt\x12\x1d\n" +
+	"\n" +
+	"updated_at\x18\v \x01(\tR\tupdatedAtB\x19\n" +
+	"\x17_recurrente_customer_idB\r\n" +
+	"\v_card_brandB\r\n" +
+	"\v_card_last4\"\xaf\x01\n" +
+	"\x13BillingCustomerPage\x120\n" +
+	"\x04data\x18\x01 \x03(\v2\x1c.billing_ops.BillingCustomerR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05total\x18\x04 \x01(\x03R\x05total\x12\x1f\n" +
+	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
+	"totalPages2\xae\a\n" +
 	"\x11BillingOpsService\x12Y\n" +
 	"\x11ListWebhookEvents\x12%.billing_ops.ListWebhookEventsRequest\x1a\x1d.billing_ops.WebhookEventPage\x12P\n" +
 	"\x0fGetWebhookEvent\x12\".billing_ops.WebhookEventIDRequest\x1a\x19.billing_ops.WebhookEvent\x12V\n" +
@@ -1653,7 +1973,8 @@ const file_proto_transaction_billing_ops_billing_ops_proto_rawDesc = "" +
 	"GetPayment\x12\x1d.billing_ops.PaymentIDRequest\x1a\x14.billing_ops.Payment\x12V\n" +
 	"\rRefundPayment\x12!.billing_ops.RefundPaymentRequest\x1a\".billing_ops.RefundPaymentResponse\x12L\n" +
 	"\x12ListPaymentRefunds\x12\x1d.billing_ops.PaymentIDRequest\x1a\x17.billing_ops.RefundList\x12J\n" +
-	"\fListDisputes\x12 .billing_ops.ListDisputesRequest\x1a\x18.billing_ops.DisputePage\x12Z\n" +
+	"\fListDisputes\x12 .billing_ops.ListDisputesRequest\x1a\x18.billing_ops.DisputePage\x12b\n" +
+	"\x14ListBillingCustomers\x12(.billing_ops.ListBillingCustomersRequest\x1a .billing_ops.BillingCustomerPage\x12Z\n" +
 	"\x13GetRecurrenteHealth\x12$.billing_ops.RecurrenteHealthRequest\x1a\x1d.billing_ops.RecurrenteHealthB>Z<github.com/InBitGT/proto-definitions/transaction/billing_opsb\x06proto3"
 
 var (
@@ -1668,27 +1989,30 @@ func file_proto_transaction_billing_ops_billing_ops_proto_rawDescGZIP() []byte {
 	return file_proto_transaction_billing_ops_billing_ops_proto_rawDescData
 }
 
-var file_proto_transaction_billing_ops_billing_ops_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
+var file_proto_transaction_billing_ops_billing_ops_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
 var file_proto_transaction_billing_ops_billing_ops_proto_goTypes = []any{
-	(*WebhookEventIDRequest)(nil),    // 0: billing_ops.WebhookEventIDRequest
-	(*PaymentIDRequest)(nil),         // 1: billing_ops.PaymentIDRequest
-	(*WebhookEvent)(nil),             // 2: billing_ops.WebhookEvent
-	(*ListWebhookEventsRequest)(nil), // 3: billing_ops.ListWebhookEventsRequest
-	(*WebhookEventPage)(nil),         // 4: billing_ops.WebhookEventPage
-	(*GetWebhookAlertsRequest)(nil),  // 5: billing_ops.GetWebhookAlertsRequest
-	(*AlertSummary)(nil),             // 6: billing_ops.AlertSummary
-	(*Payment)(nil),                  // 7: billing_ops.Payment
-	(*ListPaymentsRequest)(nil),      // 8: billing_ops.ListPaymentsRequest
-	(*PaymentPage)(nil),              // 9: billing_ops.PaymentPage
-	(*RefundPaymentRequest)(nil),     // 10: billing_ops.RefundPaymentRequest
-	(*Refund)(nil),                   // 11: billing_ops.Refund
-	(*RefundPaymentResponse)(nil),    // 12: billing_ops.RefundPaymentResponse
-	(*RefundList)(nil),               // 13: billing_ops.RefundList
-	(*Dispute)(nil),                  // 14: billing_ops.Dispute
-	(*ListDisputesRequest)(nil),      // 15: billing_ops.ListDisputesRequest
-	(*DisputePage)(nil),              // 16: billing_ops.DisputePage
-	(*RecurrenteHealthRequest)(nil),  // 17: billing_ops.RecurrenteHealthRequest
-	(*RecurrenteHealth)(nil),         // 18: billing_ops.RecurrenteHealth
+	(*WebhookEventIDRequest)(nil),       // 0: billing_ops.WebhookEventIDRequest
+	(*PaymentIDRequest)(nil),            // 1: billing_ops.PaymentIDRequest
+	(*WebhookEvent)(nil),                // 2: billing_ops.WebhookEvent
+	(*ListWebhookEventsRequest)(nil),    // 3: billing_ops.ListWebhookEventsRequest
+	(*WebhookEventPage)(nil),            // 4: billing_ops.WebhookEventPage
+	(*GetWebhookAlertsRequest)(nil),     // 5: billing_ops.GetWebhookAlertsRequest
+	(*AlertSummary)(nil),                // 6: billing_ops.AlertSummary
+	(*Payment)(nil),                     // 7: billing_ops.Payment
+	(*ListPaymentsRequest)(nil),         // 8: billing_ops.ListPaymentsRequest
+	(*PaymentPage)(nil),                 // 9: billing_ops.PaymentPage
+	(*RefundPaymentRequest)(nil),        // 10: billing_ops.RefundPaymentRequest
+	(*Refund)(nil),                      // 11: billing_ops.Refund
+	(*RefundPaymentResponse)(nil),       // 12: billing_ops.RefundPaymentResponse
+	(*RefundList)(nil),                  // 13: billing_ops.RefundList
+	(*Dispute)(nil),                     // 14: billing_ops.Dispute
+	(*ListDisputesRequest)(nil),         // 15: billing_ops.ListDisputesRequest
+	(*DisputePage)(nil),                 // 16: billing_ops.DisputePage
+	(*RecurrenteHealthRequest)(nil),     // 17: billing_ops.RecurrenteHealthRequest
+	(*RecurrenteHealth)(nil),            // 18: billing_ops.RecurrenteHealth
+	(*ListBillingCustomersRequest)(nil), // 19: billing_ops.ListBillingCustomersRequest
+	(*BillingCustomer)(nil),             // 20: billing_ops.BillingCustomer
+	(*BillingCustomerPage)(nil),         // 21: billing_ops.BillingCustomerPage
 }
 var file_proto_transaction_billing_ops_billing_ops_proto_depIdxs = []int32{
 	2,  // 0: billing_ops.WebhookEventPage.data:type_name -> billing_ops.WebhookEvent
@@ -1697,31 +2021,34 @@ var file_proto_transaction_billing_ops_billing_ops_proto_depIdxs = []int32{
 	7,  // 3: billing_ops.RefundPaymentResponse.payment:type_name -> billing_ops.Payment
 	11, // 4: billing_ops.RefundList.refunds:type_name -> billing_ops.Refund
 	14, // 5: billing_ops.DisputePage.data:type_name -> billing_ops.Dispute
-	3,  // 6: billing_ops.BillingOpsService.ListWebhookEvents:input_type -> billing_ops.ListWebhookEventsRequest
-	0,  // 7: billing_ops.BillingOpsService.GetWebhookEvent:input_type -> billing_ops.WebhookEventIDRequest
-	0,  // 8: billing_ops.BillingOpsService.ReprocessWebhookEvent:input_type -> billing_ops.WebhookEventIDRequest
-	5,  // 9: billing_ops.BillingOpsService.GetWebhookAlerts:input_type -> billing_ops.GetWebhookAlertsRequest
-	8,  // 10: billing_ops.BillingOpsService.ListPayments:input_type -> billing_ops.ListPaymentsRequest
-	1,  // 11: billing_ops.BillingOpsService.GetPayment:input_type -> billing_ops.PaymentIDRequest
-	10, // 12: billing_ops.BillingOpsService.RefundPayment:input_type -> billing_ops.RefundPaymentRequest
-	1,  // 13: billing_ops.BillingOpsService.ListPaymentRefunds:input_type -> billing_ops.PaymentIDRequest
-	15, // 14: billing_ops.BillingOpsService.ListDisputes:input_type -> billing_ops.ListDisputesRequest
-	17, // 15: billing_ops.BillingOpsService.GetRecurrenteHealth:input_type -> billing_ops.RecurrenteHealthRequest
-	4,  // 16: billing_ops.BillingOpsService.ListWebhookEvents:output_type -> billing_ops.WebhookEventPage
-	2,  // 17: billing_ops.BillingOpsService.GetWebhookEvent:output_type -> billing_ops.WebhookEvent
-	2,  // 18: billing_ops.BillingOpsService.ReprocessWebhookEvent:output_type -> billing_ops.WebhookEvent
-	6,  // 19: billing_ops.BillingOpsService.GetWebhookAlerts:output_type -> billing_ops.AlertSummary
-	9,  // 20: billing_ops.BillingOpsService.ListPayments:output_type -> billing_ops.PaymentPage
-	7,  // 21: billing_ops.BillingOpsService.GetPayment:output_type -> billing_ops.Payment
-	12, // 22: billing_ops.BillingOpsService.RefundPayment:output_type -> billing_ops.RefundPaymentResponse
-	13, // 23: billing_ops.BillingOpsService.ListPaymentRefunds:output_type -> billing_ops.RefundList
-	16, // 24: billing_ops.BillingOpsService.ListDisputes:output_type -> billing_ops.DisputePage
-	18, // 25: billing_ops.BillingOpsService.GetRecurrenteHealth:output_type -> billing_ops.RecurrenteHealth
-	16, // [16:26] is the sub-list for method output_type
-	6,  // [6:16] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	20, // 6: billing_ops.BillingCustomerPage.data:type_name -> billing_ops.BillingCustomer
+	3,  // 7: billing_ops.BillingOpsService.ListWebhookEvents:input_type -> billing_ops.ListWebhookEventsRequest
+	0,  // 8: billing_ops.BillingOpsService.GetWebhookEvent:input_type -> billing_ops.WebhookEventIDRequest
+	0,  // 9: billing_ops.BillingOpsService.ReprocessWebhookEvent:input_type -> billing_ops.WebhookEventIDRequest
+	5,  // 10: billing_ops.BillingOpsService.GetWebhookAlerts:input_type -> billing_ops.GetWebhookAlertsRequest
+	8,  // 11: billing_ops.BillingOpsService.ListPayments:input_type -> billing_ops.ListPaymentsRequest
+	1,  // 12: billing_ops.BillingOpsService.GetPayment:input_type -> billing_ops.PaymentIDRequest
+	10, // 13: billing_ops.BillingOpsService.RefundPayment:input_type -> billing_ops.RefundPaymentRequest
+	1,  // 14: billing_ops.BillingOpsService.ListPaymentRefunds:input_type -> billing_ops.PaymentIDRequest
+	15, // 15: billing_ops.BillingOpsService.ListDisputes:input_type -> billing_ops.ListDisputesRequest
+	19, // 16: billing_ops.BillingOpsService.ListBillingCustomers:input_type -> billing_ops.ListBillingCustomersRequest
+	17, // 17: billing_ops.BillingOpsService.GetRecurrenteHealth:input_type -> billing_ops.RecurrenteHealthRequest
+	4,  // 18: billing_ops.BillingOpsService.ListWebhookEvents:output_type -> billing_ops.WebhookEventPage
+	2,  // 19: billing_ops.BillingOpsService.GetWebhookEvent:output_type -> billing_ops.WebhookEvent
+	2,  // 20: billing_ops.BillingOpsService.ReprocessWebhookEvent:output_type -> billing_ops.WebhookEvent
+	6,  // 21: billing_ops.BillingOpsService.GetWebhookAlerts:output_type -> billing_ops.AlertSummary
+	9,  // 22: billing_ops.BillingOpsService.ListPayments:output_type -> billing_ops.PaymentPage
+	7,  // 23: billing_ops.BillingOpsService.GetPayment:output_type -> billing_ops.Payment
+	12, // 24: billing_ops.BillingOpsService.RefundPayment:output_type -> billing_ops.RefundPaymentResponse
+	13, // 25: billing_ops.BillingOpsService.ListPaymentRefunds:output_type -> billing_ops.RefundList
+	16, // 26: billing_ops.BillingOpsService.ListDisputes:output_type -> billing_ops.DisputePage
+	21, // 27: billing_ops.BillingOpsService.ListBillingCustomers:output_type -> billing_ops.BillingCustomerPage
+	18, // 28: billing_ops.BillingOpsService.GetRecurrenteHealth:output_type -> billing_ops.RecurrenteHealth
+	18, // [18:29] is the sub-list for method output_type
+	7,  // [7:18] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_proto_transaction_billing_ops_billing_ops_proto_init() }
@@ -1734,13 +2061,14 @@ func file_proto_transaction_billing_ops_billing_ops_proto_init() {
 	file_proto_transaction_billing_ops_billing_ops_proto_msgTypes[11].OneofWrappers = []any{}
 	file_proto_transaction_billing_ops_billing_ops_proto_msgTypes[14].OneofWrappers = []any{}
 	file_proto_transaction_billing_ops_billing_ops_proto_msgTypes[18].OneofWrappers = []any{}
+	file_proto_transaction_billing_ops_billing_ops_proto_msgTypes[20].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_transaction_billing_ops_billing_ops_proto_rawDesc), len(file_proto_transaction_billing_ops_billing_ops_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   19,
+			NumMessages:   22,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

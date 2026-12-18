@@ -17,6 +17,8 @@ service BillingOpsService {
   rpc ListPaymentRefunds (PaymentIDRequest)     returns (RefundList);
   rpc ListDisputes       (ListDisputesRequest)  returns (DisputePage);
 
+  rpc ListBillingCustomers (ListBillingCustomersRequest) returns (BillingCustomerPage);
+
   rpc GetRecurrenteHealth (RecurrenteHealthRequest) returns (RecurrenteHealth);
 }
 
@@ -173,4 +175,36 @@ message RecurrenteHealth {
   bool            webhook_configured = 5;
   optional string config_error       = 6;
   optional string ping               = 7;
+}
+
+// card: "with" | "without" | vacío = todas.
+message ListBillingCustomersRequest {
+  string search        = 1;
+  uint64 owner_user_id = 2;
+  uint64 tenant_id     = 3;
+  string card          = 4;
+  int32  page          = 5;
+  int32  page_size     = 6;
+}
+
+message BillingCustomer {
+  uint64          id                     = 1;
+  uint64          owner_user_id          = 2;
+  string          email                  = 3;
+  string          full_name              = 4;
+  string          nit                    = 5;
+  optional string recurrente_customer_id = 6;
+  optional string card_brand             = 7;
+  optional string card_last4             = 8;
+  repeated uint64 tenant_ids             = 9;
+  string          created_at             = 10;
+  string          updated_at             = 11;
+}
+
+message BillingCustomerPage {
+  repeated BillingCustomer data        = 1;
+  int32                    page        = 2;
+  int32                    page_size   = 3;
+  int64                    total       = 4;
+  int32                    total_pages = 5;
 }

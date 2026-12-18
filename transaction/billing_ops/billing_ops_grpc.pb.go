@@ -28,6 +28,7 @@ const (
 	BillingOpsService_RefundPayment_FullMethodName         = "/billing_ops.BillingOpsService/RefundPayment"
 	BillingOpsService_ListPaymentRefunds_FullMethodName    = "/billing_ops.BillingOpsService/ListPaymentRefunds"
 	BillingOpsService_ListDisputes_FullMethodName          = "/billing_ops.BillingOpsService/ListDisputes"
+	BillingOpsService_ListBillingCustomers_FullMethodName  = "/billing_ops.BillingOpsService/ListBillingCustomers"
 	BillingOpsService_GetRecurrenteHealth_FullMethodName   = "/billing_ops.BillingOpsService/GetRecurrenteHealth"
 )
 
@@ -46,6 +47,7 @@ type BillingOpsServiceClient interface {
 	RefundPayment(ctx context.Context, in *RefundPaymentRequest, opts ...grpc.CallOption) (*RefundPaymentResponse, error)
 	ListPaymentRefunds(ctx context.Context, in *PaymentIDRequest, opts ...grpc.CallOption) (*RefundList, error)
 	ListDisputes(ctx context.Context, in *ListDisputesRequest, opts ...grpc.CallOption) (*DisputePage, error)
+	ListBillingCustomers(ctx context.Context, in *ListBillingCustomersRequest, opts ...grpc.CallOption) (*BillingCustomerPage, error)
 	GetRecurrenteHealth(ctx context.Context, in *RecurrenteHealthRequest, opts ...grpc.CallOption) (*RecurrenteHealth, error)
 }
 
@@ -147,6 +149,16 @@ func (c *billingOpsServiceClient) ListDisputes(ctx context.Context, in *ListDisp
 	return out, nil
 }
 
+func (c *billingOpsServiceClient) ListBillingCustomers(ctx context.Context, in *ListBillingCustomersRequest, opts ...grpc.CallOption) (*BillingCustomerPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BillingCustomerPage)
+	err := c.cc.Invoke(ctx, BillingOpsService_ListBillingCustomers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *billingOpsServiceClient) GetRecurrenteHealth(ctx context.Context, in *RecurrenteHealthRequest, opts ...grpc.CallOption) (*RecurrenteHealth, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RecurrenteHealth)
@@ -172,6 +184,7 @@ type BillingOpsServiceServer interface {
 	RefundPayment(context.Context, *RefundPaymentRequest) (*RefundPaymentResponse, error)
 	ListPaymentRefunds(context.Context, *PaymentIDRequest) (*RefundList, error)
 	ListDisputes(context.Context, *ListDisputesRequest) (*DisputePage, error)
+	ListBillingCustomers(context.Context, *ListBillingCustomersRequest) (*BillingCustomerPage, error)
 	GetRecurrenteHealth(context.Context, *RecurrenteHealthRequest) (*RecurrenteHealth, error)
 	mustEmbedUnimplementedBillingOpsServiceServer()
 }
@@ -209,6 +222,9 @@ func (UnimplementedBillingOpsServiceServer) ListPaymentRefunds(context.Context, 
 }
 func (UnimplementedBillingOpsServiceServer) ListDisputes(context.Context, *ListDisputesRequest) (*DisputePage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListDisputes not implemented")
+}
+func (UnimplementedBillingOpsServiceServer) ListBillingCustomers(context.Context, *ListBillingCustomersRequest) (*BillingCustomerPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListBillingCustomers not implemented")
 }
 func (UnimplementedBillingOpsServiceServer) GetRecurrenteHealth(context.Context, *RecurrenteHealthRequest) (*RecurrenteHealth, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetRecurrenteHealth not implemented")
@@ -396,6 +412,24 @@ func _BillingOpsService_ListDisputes_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BillingOpsService_ListBillingCustomers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListBillingCustomersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BillingOpsServiceServer).ListBillingCustomers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BillingOpsService_ListBillingCustomers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BillingOpsServiceServer).ListBillingCustomers(ctx, req.(*ListBillingCustomersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BillingOpsService_GetRecurrenteHealth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RecurrenteHealthRequest)
 	if err := dec(in); err != nil {
@@ -456,6 +490,10 @@ var BillingOpsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListDisputes",
 			Handler:    _BillingOpsService_ListDisputes_Handler,
+		},
+		{
+			MethodName: "ListBillingCustomers",
+			Handler:    _BillingOpsService_ListBillingCustomers_Handler,
 		},
 		{
 			MethodName: "GetRecurrenteHealth",
