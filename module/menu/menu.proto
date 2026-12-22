@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package menu;
+
+option go_package = "github.com/InBitGT/proto-definitions/module/menu";
+
+service MenuService {
+  rpc ListModules  (ListMenuModulesRequest) returns (MenuModuleList);
+  rpc CreateModule (ModuleInput)             returns (MenuModule);
+  rpc UpdateModule (UpdateModuleRequest)     returns (MenuModule);
+  rpc DeleteModule (ModuleIDRequest)         returns (OperationResult);
+
+  rpc ListPermissions (Empty) returns (PermissionList);
+
+  rpc GetRoleModules   (RoleIDRequest)         returns (RoleModuleList);
+  rpc SetRoleModules   (SetRoleModulesRequest) returns (RoleModuleList);
+  rpc ClearRoleModules (RoleIDRequest)         returns (OperationResult);
+}
+
+message Empty {}
+
+message ListMenuModulesRequest {
+  bool include_inactive = 1;
+}
+
+message MenuModule {
+  uint64          id          = 1;
+  string          name        = 2;
+  string          description = 3;
+  string          icon        = 4;
+  string          path        = 5;
+  optional uint64 parent_id   = 6;
+  bool            active      = 7;
+  int32           roles_count = 8;
+}
+
+message MenuModuleList {
+  repeated MenuModule modules = 1;
+}
+
+message ModuleInput {
+  string          name        = 1;
+  string          description = 2;
+  string          icon        = 3;
+  string          path        = 4;
+  optional uint64 parent_id   = 5;
+}
+
+message UpdateModuleRequest {
+  uint64        id     = 1;
+  ModuleInput   module = 2;
+  optional bool active = 3;
+}
+
+message ModuleIDRequest {
+  uint64 id = 1;
+}
+
+message OperationResult {
+  bool   success = 1;
+  string message = 2;
+}
+
+message Permission {
+  uint64 id          = 1;
+  string key         = 2;
+  string description = 3;
+}
+
+message PermissionList {
+  repeated Permission permissions = 1;
+}
+
+message RoleIDRequest {
+  uint64 role_id = 1;
+}
+
+message RoleModule {
+  uint64          module_id   = 1;
+  repeated string permissions = 2;
+}
+
+message RoleModuleList {
+  uint64              role_id = 1;
+  repeated RoleModule modules = 2;
+}
+
+message SetRoleModulesRequest {
+  uint64              role_id = 1;
+  repeated RoleModule modules = 2;
+}
