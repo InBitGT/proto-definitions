@@ -54,6 +54,9 @@ message UserListItem {
   string last_name  = 4;
   string role_name  = 5;
   bool   is_active  = 6;
+  // 20 en adelante: datos para saber a quién avisar (notification-service)
+  uint64          role_id    = 20;
+  repeated uint64 branch_ids = 21; // sucursales asignadas y activas; vacío = ninguna
 }
 
 message GetUsersByTenantIDResponse {

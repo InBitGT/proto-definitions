@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.6.1
 // - protoc             v7.34.1
-// source: proto/inventory/product/product.proto
+// source: inventory/product/product.proto
 
 package productpb
 
@@ -25,6 +25,7 @@ const (
 	ProductService_ListProducts_FullMethodName      = "/inventory.product.ProductService/ListProducts"
 	ProductService_UpdateProduct_FullMethodName     = "/inventory.product.ProductService/UpdateProduct"
 	ProductService_GetProductsByIDs_FullMethodName  = "/inventory.product.ProductService/GetProductsByIDs"
+	ProductService_CheckConversion_FullMethodName   = "/inventory.product.ProductService/CheckConversion"
 )
 
 // ProductServiceClient is the client API for ProductService service.
@@ -37,6 +38,7 @@ type ProductServiceClient interface {
 	ListProducts(ctx context.Context, in *ListProductsRequest, opts ...grpc.CallOption) (*ListProductsResponse, error)
 	UpdateProduct(ctx context.Context, in *UpdateProductRequest, opts ...grpc.CallOption) (*UpdateProductResponse, error)
 	GetProductsByIDs(ctx context.Context, in *GetProductsByIDsRequest, opts ...grpc.CallOption) (*GetProductsByIDsResponse, error)
+	CheckConversion(ctx context.Context, in *CheckConversionRequest, opts ...grpc.CallOption) (*CheckConversionResponse, error)
 }
 
 type productServiceClient struct {
@@ -107,6 +109,16 @@ func (c *productServiceClient) GetProductsByIDs(ctx context.Context, in *GetProd
 	return out, nil
 }
 
+func (c *productServiceClient) CheckConversion(ctx context.Context, in *CheckConversionRequest, opts ...grpc.CallOption) (*CheckConversionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckConversionResponse)
+	err := c.cc.Invoke(ctx, ProductService_CheckConversion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ProductServiceServer is the server API for ProductService service.
 // All implementations must embed UnimplementedProductServiceServer
 // for forward compatibility.
@@ -117,6 +129,7 @@ type ProductServiceServer interface {
 	ListProducts(context.Context, *ListProductsRequest) (*ListProductsResponse, error)
 	UpdateProduct(context.Context, *UpdateProductRequest) (*UpdateProductResponse, error)
 	GetProductsByIDs(context.Context, *GetProductsByIDsRequest) (*GetProductsByIDsResponse, error)
+	CheckConversion(context.Context, *CheckConversionRequest) (*CheckConversionResponse, error)
 	mustEmbedUnimplementedProductServiceServer()
 }
 
@@ -144,6 +157,9 @@ func (UnimplementedProductServiceServer) UpdateProduct(context.Context, *UpdateP
 }
 func (UnimplementedProductServiceServer) GetProductsByIDs(context.Context, *GetProductsByIDsRequest) (*GetProductsByIDsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetProductsByIDs not implemented")
+}
+func (UnimplementedProductServiceServer) CheckConversion(context.Context, *CheckConversionRequest) (*CheckConversionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckConversion not implemented")
 }
 func (UnimplementedProductServiceServer) mustEmbedUnimplementedProductServiceServer() {}
 func (UnimplementedProductServiceServer) testEmbeddedByValue()                        {}
@@ -274,6 +290,24 @@ func _ProductService_GetProductsByIDs_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ProductService_CheckConversion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckConversionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProductServiceServer).CheckConversion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProductService_CheckConversion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProductServiceServer).CheckConversion(ctx, req.(*CheckConversionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ProductService_ServiceDesc is the grpc.ServiceDesc for ProductService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -305,7 +339,11 @@ var ProductService_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "GetProductsByIDs",
 			Handler:    _ProductService_GetProductsByIDs_Handler,
 		},
+		{
+			MethodName: "CheckConversion",
+			Handler:    _ProductService_CheckConversion_Handler,
+		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "proto/inventory/product/product.proto",
+	Metadata: "inventory/product/product.proto",
 }

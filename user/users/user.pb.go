@@ -374,13 +374,16 @@ func (x *GetUsersByTenantIDRequest) GetTenantId() uint64 {
 }
 
 type UserListItem struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	Username      string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
-	FirstName     string                 `protobuf:"bytes,3,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
-	LastName      string                 `protobuf:"bytes,4,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
-	RoleName      string                 `protobuf:"bytes,5,opt,name=role_name,json=roleName,proto3" json:"role_name,omitempty"`
-	IsActive      bool                   `protobuf:"varint,6,opt,name=is_active,json=isActive,proto3" json:"is_active,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Id        uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Username  string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
+	FirstName string                 `protobuf:"bytes,3,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
+	LastName  string                 `protobuf:"bytes,4,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
+	RoleName  string                 `protobuf:"bytes,5,opt,name=role_name,json=roleName,proto3" json:"role_name,omitempty"`
+	IsActive  bool                   `protobuf:"varint,6,opt,name=is_active,json=isActive,proto3" json:"is_active,omitempty"`
+	// 20 en adelante: datos para saber a quién avisar (notification-service)
+	RoleId        uint64   `protobuf:"varint,20,opt,name=role_id,json=roleId,proto3" json:"role_id,omitempty"`
+	BranchIds     []uint64 `protobuf:"varint,21,rep,packed,name=branch_ids,json=branchIds,proto3" json:"branch_ids,omitempty"` // sucursales asignadas y activas; vacío = ninguna
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -455,6 +458,20 @@ func (x *UserListItem) GetIsActive() bool {
 		return x.IsActive
 	}
 	return false
+}
+
+func (x *UserListItem) GetRoleId() uint64 {
+	if x != nil {
+		return x.RoleId
+	}
+	return 0
+}
+
+func (x *UserListItem) GetBranchIds() []uint64 {
+	if x != nil {
+		return x.BranchIds
+	}
+	return nil
 }
 
 type GetUsersByTenantIDResponse struct {
@@ -796,7 +813,7 @@ const file_proto_user_users_user_proto_rawDesc = "" +
 	"\x03nit\x18\a \x01(\tR\x03nit\x12\x14\n" +
 	"\x05email\x18\b \x01(\tR\x05email\"8\n" +
 	"\x19GetUsersByTenantIDRequest\x12\x1b\n" +
-	"\ttenant_id\x18\x01 \x01(\x04R\btenantId\"\xb0\x01\n" +
+	"\ttenant_id\x18\x01 \x01(\x04R\btenantId\"\xe8\x01\n" +
 	"\fUserListItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12\x1d\n" +
@@ -804,7 +821,10 @@ const file_proto_user_users_user_proto_rawDesc = "" +
 	"first_name\x18\x03 \x01(\tR\tfirstName\x12\x1b\n" +
 	"\tlast_name\x18\x04 \x01(\tR\blastName\x12\x1b\n" +
 	"\trole_name\x18\x05 \x01(\tR\broleName\x12\x1b\n" +
-	"\tis_active\x18\x06 \x01(\bR\bisActive\"`\n" +
+	"\tis_active\x18\x06 \x01(\bR\bisActive\x12\x17\n" +
+	"\arole_id\x18\x14 \x01(\x04R\x06roleId\x12\x1d\n" +
+	"\n" +
+	"branch_ids\x18\x15 \x03(\x04R\tbranchIds\"`\n" +
 	"\x1aGetUsersByTenantIDResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12(\n" +
 	"\x05users\x18\x02 \x03(\v2\x12.user.UserListItemR\x05users\"U\n" +

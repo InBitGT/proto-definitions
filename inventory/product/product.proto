@@ -11,6 +11,7 @@ service ProductService {
   rpc ListProducts      (ListProductsRequest)      returns (ListProductsResponse);
   rpc UpdateProduct     (UpdateProductRequest)     returns (UpdateProductResponse);
   rpc GetProductsByIDs  (GetProductsByIDsRequest)  returns (GetProductsByIDsResponse); // ← nuevo
+  rpc CheckConversion   (CheckConversionRequest)   returns (CheckConversionResponse);  // ← nuevo: valida unidad de receta
 }
 
 // ── Requests ────────────────────────────────────────────────────────
@@ -133,4 +134,23 @@ message ProductBasicInfo {
 message GetProductsByIDsResponse {
   bool                      success  = 1;
   repeated ProductBasicInfo products = 2;
+}
+
+// ── Conversión de unidades (recetas) ────────────────────────────────
+// ¿Se puede pasar from_uom_id a la unidad de inventario del producto?
+// Usa la misma búsqueda que el consumo al vender (manual del producto,
+// general y por factor_to_base).
+message CheckConversionRequest {
+  uint64 product_id  = 1;
+  uint64 from_uom_id = 2;
+}
+
+message CheckConversionResponse {
+  bool   exists          = 1; // false = no se puede convertir (o no existe el producto/unidad)
+  double factor          = 2; // 1 from_uom = factor × unidad del producto
+  string source          = 3; // same | product | product_inverse | general | general_inverse | factor
+  uint64 product_uom_id  = 4;
+  string product_name    = 5;
+  string from_uom_code   = 6;
+  string error_message   = 7; // motivo cuando exists = false
 }

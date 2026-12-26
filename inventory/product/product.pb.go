@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.11
 // 	protoc        v7.34.1
-// source: proto/inventory/product/product.proto
+// source: inventory/product/product.proto
 
 package productpb
 
@@ -45,7 +45,7 @@ type CreateProductRequest struct {
 
 func (x *CreateProductRequest) Reset() {
 	*x = CreateProductRequest{}
-	mi := &file_proto_inventory_product_product_proto_msgTypes[0]
+	mi := &file_inventory_product_product_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -57,7 +57,7 @@ func (x *CreateProductRequest) String() string {
 func (*CreateProductRequest) ProtoMessage() {}
 
 func (x *CreateProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_product_product_proto_msgTypes[0]
+	mi := &file_inventory_product_product_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -70,7 +70,7 @@ func (x *CreateProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateProductRequest.ProtoReflect.Descriptor instead.
 func (*CreateProductRequest) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_product_product_proto_rawDescGZIP(), []int{0}
+	return file_inventory_product_product_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *CreateProductRequest) GetTenantId() uint64 {
@@ -194,7 +194,7 @@ type GetProductByIDRequest struct {
 
 func (x *GetProductByIDRequest) Reset() {
 	*x = GetProductByIDRequest{}
-	mi := &file_proto_inventory_product_product_proto_msgTypes[1]
+	mi := &file_inventory_product_product_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -206,7 +206,7 @@ func (x *GetProductByIDRequest) String() string {
 func (*GetProductByIDRequest) ProtoMessage() {}
 
 func (x *GetProductByIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_product_product_proto_msgTypes[1]
+	mi := &file_inventory_product_product_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -219,7 +219,7 @@ func (x *GetProductByIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProductByIDRequest.ProtoReflect.Descriptor instead.
 func (*GetProductByIDRequest) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_product_product_proto_rawDescGZIP(), []int{1}
+	return file_inventory_product_product_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *GetProductByIDRequest) GetId() uint64 {
@@ -238,7 +238,7 @@ type DeactivateProductRequest struct {
 
 func (x *DeactivateProductRequest) Reset() {
 	*x = DeactivateProductRequest{}
-	mi := &file_proto_inventory_product_product_proto_msgTypes[2]
+	mi := &file_inventory_product_product_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -250,7 +250,7 @@ func (x *DeactivateProductRequest) String() string {
 func (*DeactivateProductRequest) ProtoMessage() {}
 
 func (x *DeactivateProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_product_product_proto_msgTypes[2]
+	mi := &file_inventory_product_product_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -263,7 +263,7 @@ func (x *DeactivateProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeactivateProductRequest.ProtoReflect.Descriptor instead.
 func (*DeactivateProductRequest) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_product_product_proto_rawDescGZIP(), []int{2}
+	return file_inventory_product_product_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *DeactivateProductRequest) GetId() uint64 {
@@ -284,7 +284,7 @@ type ListProductsRequest struct {
 
 func (x *ListProductsRequest) Reset() {
 	*x = ListProductsRequest{}
-	mi := &file_proto_inventory_product_product_proto_msgTypes[3]
+	mi := &file_inventory_product_product_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -296,7 +296,7 @@ func (x *ListProductsRequest) String() string {
 func (*ListProductsRequest) ProtoMessage() {}
 
 func (x *ListProductsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_product_product_proto_msgTypes[3]
+	mi := &file_inventory_product_product_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -309,7 +309,7 @@ func (x *ListProductsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProductsRequest.ProtoReflect.Descriptor instead.
 func (*ListProductsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_product_product_proto_rawDescGZIP(), []int{3}
+	return file_inventory_product_product_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ListProductsRequest) GetTenantId() uint64 {
@@ -354,7 +354,7 @@ type UpdateProductRequest struct {
 
 func (x *UpdateProductRequest) Reset() {
 	*x = UpdateProductRequest{}
-	mi := &file_proto_inventory_product_product_proto_msgTypes[4]
+	mi := &file_inventory_product_product_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -366,7 +366,7 @@ func (x *UpdateProductRequest) String() string {
 func (*UpdateProductRequest) ProtoMessage() {}
 
 func (x *UpdateProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_product_product_proto_msgTypes[4]
+	mi := &file_inventory_product_product_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -379,7 +379,7 @@ func (x *UpdateProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateProductRequest.ProtoReflect.Descriptor instead.
 func (*UpdateProductRequest) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_product_product_proto_rawDescGZIP(), []int{4}
+	return file_inventory_product_product_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *UpdateProductRequest) GetId() uint64 {
@@ -483,7 +483,7 @@ type CreateProductResponse struct {
 
 func (x *CreateProductResponse) Reset() {
 	*x = CreateProductResponse{}
-	mi := &file_proto_inventory_product_product_proto_msgTypes[5]
+	mi := &file_inventory_product_product_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -495,7 +495,7 @@ func (x *CreateProductResponse) String() string {
 func (*CreateProductResponse) ProtoMessage() {}
 
 func (x *CreateProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_product_product_proto_msgTypes[5]
+	mi := &file_inventory_product_product_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -508,7 +508,7 @@ func (x *CreateProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateProductResponse.ProtoReflect.Descriptor instead.
 func (*CreateProductResponse) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_product_product_proto_rawDescGZIP(), []int{5}
+	return file_inventory_product_product_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *CreateProductResponse) GetSuccess() bool {
@@ -534,7 +534,7 @@ type DeactivateProductResponse struct {
 
 func (x *DeactivateProductResponse) Reset() {
 	*x = DeactivateProductResponse{}
-	mi := &file_proto_inventory_product_product_proto_msgTypes[6]
+	mi := &file_inventory_product_product_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -546,7 +546,7 @@ func (x *DeactivateProductResponse) String() string {
 func (*DeactivateProductResponse) ProtoMessage() {}
 
 func (x *DeactivateProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_product_product_proto_msgTypes[6]
+	mi := &file_inventory_product_product_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -559,7 +559,7 @@ func (x *DeactivateProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeactivateProductResponse.ProtoReflect.Descriptor instead.
 func (*DeactivateProductResponse) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_product_product_proto_rawDescGZIP(), []int{6}
+	return file_inventory_product_product_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *DeactivateProductResponse) GetSuccess() bool {
@@ -578,7 +578,7 @@ type UpdateProductResponse struct {
 
 func (x *UpdateProductResponse) Reset() {
 	*x = UpdateProductResponse{}
-	mi := &file_proto_inventory_product_product_proto_msgTypes[7]
+	mi := &file_inventory_product_product_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -590,7 +590,7 @@ func (x *UpdateProductResponse) String() string {
 func (*UpdateProductResponse) ProtoMessage() {}
 
 func (x *UpdateProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_product_product_proto_msgTypes[7]
+	mi := &file_inventory_product_product_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -603,7 +603,7 @@ func (x *UpdateProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateProductResponse.ProtoReflect.Descriptor instead.
 func (*UpdateProductResponse) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_product_product_proto_rawDescGZIP(), []int{7}
+	return file_inventory_product_product_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *UpdateProductResponse) GetSuccess() bool {
@@ -625,7 +625,7 @@ type UnitOfMeasureInfo struct {
 
 func (x *UnitOfMeasureInfo) Reset() {
 	*x = UnitOfMeasureInfo{}
-	mi := &file_proto_inventory_product_product_proto_msgTypes[8]
+	mi := &file_inventory_product_product_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -637,7 +637,7 @@ func (x *UnitOfMeasureInfo) String() string {
 func (*UnitOfMeasureInfo) ProtoMessage() {}
 
 func (x *UnitOfMeasureInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_product_product_proto_msgTypes[8]
+	mi := &file_inventory_product_product_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -650,7 +650,7 @@ func (x *UnitOfMeasureInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnitOfMeasureInfo.ProtoReflect.Descriptor instead.
 func (*UnitOfMeasureInfo) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_product_product_proto_rawDescGZIP(), []int{8}
+	return file_inventory_product_product_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *UnitOfMeasureInfo) GetId() uint64 {
@@ -708,7 +708,7 @@ type ProductResponse struct {
 
 func (x *ProductResponse) Reset() {
 	*x = ProductResponse{}
-	mi := &file_proto_inventory_product_product_proto_msgTypes[9]
+	mi := &file_inventory_product_product_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -720,7 +720,7 @@ func (x *ProductResponse) String() string {
 func (*ProductResponse) ProtoMessage() {}
 
 func (x *ProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_product_product_proto_msgTypes[9]
+	mi := &file_inventory_product_product_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -733,7 +733,7 @@ func (x *ProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProductResponse.ProtoReflect.Descriptor instead.
 func (*ProductResponse) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_product_product_proto_rawDescGZIP(), []int{9}
+	return file_inventory_product_product_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ProductResponse) GetId() uint64 {
@@ -878,7 +878,7 @@ type ListProductsResponse struct {
 
 func (x *ListProductsResponse) Reset() {
 	*x = ListProductsResponse{}
-	mi := &file_proto_inventory_product_product_proto_msgTypes[10]
+	mi := &file_inventory_product_product_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -890,7 +890,7 @@ func (x *ListProductsResponse) String() string {
 func (*ListProductsResponse) ProtoMessage() {}
 
 func (x *ListProductsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_product_product_proto_msgTypes[10]
+	mi := &file_inventory_product_product_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -903,7 +903,7 @@ func (x *ListProductsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProductsResponse.ProtoReflect.Descriptor instead.
 func (*ListProductsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_product_product_proto_rawDescGZIP(), []int{10}
+	return file_inventory_product_product_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ListProductsResponse) GetProducts() []*ProductResponse {
@@ -922,7 +922,7 @@ type GetProductsByIDsRequest struct {
 
 func (x *GetProductsByIDsRequest) Reset() {
 	*x = GetProductsByIDsRequest{}
-	mi := &file_proto_inventory_product_product_proto_msgTypes[11]
+	mi := &file_inventory_product_product_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -934,7 +934,7 @@ func (x *GetProductsByIDsRequest) String() string {
 func (*GetProductsByIDsRequest) ProtoMessage() {}
 
 func (x *GetProductsByIDsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_product_product_proto_msgTypes[11]
+	mi := &file_inventory_product_product_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -947,7 +947,7 @@ func (x *GetProductsByIDsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProductsByIDsRequest.ProtoReflect.Descriptor instead.
 func (*GetProductsByIDsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_product_product_proto_rawDescGZIP(), []int{11}
+	return file_inventory_product_product_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GetProductsByIDsRequest) GetProductIds() []uint64 {
@@ -972,7 +972,7 @@ type ProductBasicInfo struct {
 
 func (x *ProductBasicInfo) Reset() {
 	*x = ProductBasicInfo{}
-	mi := &file_proto_inventory_product_product_proto_msgTypes[12]
+	mi := &file_inventory_product_product_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -984,7 +984,7 @@ func (x *ProductBasicInfo) String() string {
 func (*ProductBasicInfo) ProtoMessage() {}
 
 func (x *ProductBasicInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_product_product_proto_msgTypes[12]
+	mi := &file_inventory_product_product_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -997,7 +997,7 @@ func (x *ProductBasicInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProductBasicInfo.ProtoReflect.Descriptor instead.
 func (*ProductBasicInfo) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_product_product_proto_rawDescGZIP(), []int{12}
+	return file_inventory_product_product_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ProductBasicInfo) GetId() uint64 {
@@ -1059,7 +1059,7 @@ type GetProductsByIDsResponse struct {
 
 func (x *GetProductsByIDsResponse) Reset() {
 	*x = GetProductsByIDsResponse{}
-	mi := &file_proto_inventory_product_product_proto_msgTypes[13]
+	mi := &file_inventory_product_product_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1071,7 +1071,7 @@ func (x *GetProductsByIDsResponse) String() string {
 func (*GetProductsByIDsResponse) ProtoMessage() {}
 
 func (x *GetProductsByIDsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_inventory_product_product_proto_msgTypes[13]
+	mi := &file_inventory_product_product_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1084,7 +1084,7 @@ func (x *GetProductsByIDsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProductsByIDsResponse.ProtoReflect.Descriptor instead.
 func (*GetProductsByIDsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_inventory_product_product_proto_rawDescGZIP(), []int{13}
+	return file_inventory_product_product_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GetProductsByIDsResponse) GetSuccess() bool {
@@ -1101,11 +1101,159 @@ func (x *GetProductsByIDsResponse) GetProducts() []*ProductBasicInfo {
 	return nil
 }
 
-var File_proto_inventory_product_product_proto protoreflect.FileDescriptor
+// ── Conversión de unidades (recetas) ────────────────────────────────
+// ¿Se puede pasar from_uom_id a la unidad de inventario del producto?
+// Usa la misma búsqueda que el consumo al vender (manual del producto,
+// general y por factor_to_base).
+type CheckConversionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProductId     uint64                 `protobuf:"varint,1,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	FromUomId     uint64                 `protobuf:"varint,2,opt,name=from_uom_id,json=fromUomId,proto3" json:"from_uom_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
 
-const file_proto_inventory_product_product_proto_rawDesc = "" +
+func (x *CheckConversionRequest) Reset() {
+	*x = CheckConversionRequest{}
+	mi := &file_inventory_product_product_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckConversionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckConversionRequest) ProtoMessage() {}
+
+func (x *CheckConversionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_inventory_product_product_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckConversionRequest.ProtoReflect.Descriptor instead.
+func (*CheckConversionRequest) Descriptor() ([]byte, []int) {
+	return file_inventory_product_product_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *CheckConversionRequest) GetProductId() uint64 {
+	if x != nil {
+		return x.ProductId
+	}
+	return 0
+}
+
+func (x *CheckConversionRequest) GetFromUomId() uint64 {
+	if x != nil {
+		return x.FromUomId
+	}
+	return 0
+}
+
+type CheckConversionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Exists        bool                   `protobuf:"varint,1,opt,name=exists,proto3" json:"exists,omitempty"`  // false = no se puede convertir (o no existe el producto/unidad)
+	Factor        float64                `protobuf:"fixed64,2,opt,name=factor,proto3" json:"factor,omitempty"` // 1 from_uom = factor × unidad del producto
+	Source        string                 `protobuf:"bytes,3,opt,name=source,proto3" json:"source,omitempty"`   // same | product | product_inverse | general | general_inverse | factor
+	ProductUomId  uint64                 `protobuf:"varint,4,opt,name=product_uom_id,json=productUomId,proto3" json:"product_uom_id,omitempty"`
+	ProductName   string                 `protobuf:"bytes,5,opt,name=product_name,json=productName,proto3" json:"product_name,omitempty"`
+	FromUomCode   string                 `protobuf:"bytes,6,opt,name=from_uom_code,json=fromUomCode,proto3" json:"from_uom_code,omitempty"`
+	ErrorMessage  string                 `protobuf:"bytes,7,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"` // motivo cuando exists = false
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CheckConversionResponse) Reset() {
+	*x = CheckConversionResponse{}
+	mi := &file_inventory_product_product_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckConversionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckConversionResponse) ProtoMessage() {}
+
+func (x *CheckConversionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_inventory_product_product_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckConversionResponse.ProtoReflect.Descriptor instead.
+func (*CheckConversionResponse) Descriptor() ([]byte, []int) {
+	return file_inventory_product_product_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *CheckConversionResponse) GetExists() bool {
+	if x != nil {
+		return x.Exists
+	}
+	return false
+}
+
+func (x *CheckConversionResponse) GetFactor() float64 {
+	if x != nil {
+		return x.Factor
+	}
+	return 0
+}
+
+func (x *CheckConversionResponse) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *CheckConversionResponse) GetProductUomId() uint64 {
+	if x != nil {
+		return x.ProductUomId
+	}
+	return 0
+}
+
+func (x *CheckConversionResponse) GetProductName() string {
+	if x != nil {
+		return x.ProductName
+	}
+	return ""
+}
+
+func (x *CheckConversionResponse) GetFromUomCode() string {
+	if x != nil {
+		return x.FromUomCode
+	}
+	return ""
+}
+
+func (x *CheckConversionResponse) GetErrorMessage() string {
+	if x != nil {
+		return x.ErrorMessage
+	}
+	return ""
+}
+
+var File_inventory_product_product_proto protoreflect.FileDescriptor
+
+const file_inventory_product_product_proto_rawDesc = "" +
 	"\n" +
-	"%proto/inventory/product/product.proto\x12\x11inventory.product\"\x8f\x04\n" +
+	"\x1finventory/product/product.proto\x12\x11inventory.product\"\x8f\x04\n" +
 	"\x14CreateProductRequest\x12\x1b\n" +
 	"\ttenant_id\x18\x01 \x01(\x04R\btenantId\x12\x1f\n" +
 	"\vcategory_id\x18\x02 \x01(\x04R\n" +
@@ -1203,29 +1351,42 @@ const file_proto_inventory_product_product_proto_rawDesc = "" +
 	"\x06status\x18\a \x01(\bR\x06status\"u\n" +
 	"\x18GetProductsByIDsResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12?\n" +
-	"\bproducts\x18\x02 \x03(\v2#.inventory.product.ProductBasicInfoR\bproducts2\xf6\x04\n" +
+	"\bproducts\x18\x02 \x03(\v2#.inventory.product.ProductBasicInfoR\bproducts\"W\n" +
+	"\x16CheckConversionRequest\x12\x1d\n" +
+	"\n" +
+	"product_id\x18\x01 \x01(\x04R\tproductId\x12\x1e\n" +
+	"\vfrom_uom_id\x18\x02 \x01(\x04R\tfromUomId\"\xf3\x01\n" +
+	"\x17CheckConversionResponse\x12\x16\n" +
+	"\x06exists\x18\x01 \x01(\bR\x06exists\x12\x16\n" +
+	"\x06factor\x18\x02 \x01(\x01R\x06factor\x12\x16\n" +
+	"\x06source\x18\x03 \x01(\tR\x06source\x12$\n" +
+	"\x0eproduct_uom_id\x18\x04 \x01(\x04R\fproductUomId\x12!\n" +
+	"\fproduct_name\x18\x05 \x01(\tR\vproductName\x12\"\n" +
+	"\rfrom_uom_code\x18\x06 \x01(\tR\vfromUomCode\x12#\n" +
+	"\rerror_message\x18\a \x01(\tR\ferrorMessage2\xe0\x05\n" +
 	"\x0eProductService\x12b\n" +
 	"\rCreateProduct\x12'.inventory.product.CreateProductRequest\x1a(.inventory.product.CreateProductResponse\x12^\n" +
 	"\x0eGetProductByID\x12(.inventory.product.GetProductByIDRequest\x1a\".inventory.product.ProductResponse\x12n\n" +
 	"\x11DeactivateProduct\x12+.inventory.product.DeactivateProductRequest\x1a,.inventory.product.DeactivateProductResponse\x12_\n" +
 	"\fListProducts\x12&.inventory.product.ListProductsRequest\x1a'.inventory.product.ListProductsResponse\x12b\n" +
 	"\rUpdateProduct\x12'.inventory.product.UpdateProductRequest\x1a(.inventory.product.UpdateProductResponse\x12k\n" +
-	"\x10GetProductsByIDs\x12*.inventory.product.GetProductsByIDsRequest\x1a+.inventory.product.GetProductsByIDsResponseBBZ@github.com/InBitGT/proto-definitions/inventory/product;productpbb\x06proto3"
+	"\x10GetProductsByIDs\x12*.inventory.product.GetProductsByIDsRequest\x1a+.inventory.product.GetProductsByIDsResponse\x12h\n" +
+	"\x0fCheckConversion\x12).inventory.product.CheckConversionRequest\x1a*.inventory.product.CheckConversionResponseBBZ@github.com/InBitGT/proto-definitions/inventory/product;productpbb\x06proto3"
 
 var (
-	file_proto_inventory_product_product_proto_rawDescOnce sync.Once
-	file_proto_inventory_product_product_proto_rawDescData []byte
+	file_inventory_product_product_proto_rawDescOnce sync.Once
+	file_inventory_product_product_proto_rawDescData []byte
 )
 
-func file_proto_inventory_product_product_proto_rawDescGZIP() []byte {
-	file_proto_inventory_product_product_proto_rawDescOnce.Do(func() {
-		file_proto_inventory_product_product_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_proto_inventory_product_product_proto_rawDesc), len(file_proto_inventory_product_product_proto_rawDesc)))
+func file_inventory_product_product_proto_rawDescGZIP() []byte {
+	file_inventory_product_product_proto_rawDescOnce.Do(func() {
+		file_inventory_product_product_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_inventory_product_product_proto_rawDesc), len(file_inventory_product_product_proto_rawDesc)))
 	})
-	return file_proto_inventory_product_product_proto_rawDescData
+	return file_inventory_product_product_proto_rawDescData
 }
 
-var file_proto_inventory_product_product_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
-var file_proto_inventory_product_product_proto_goTypes = []any{
+var file_inventory_product_product_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_inventory_product_product_proto_goTypes = []any{
 	(*CreateProductRequest)(nil),      // 0: inventory.product.CreateProductRequest
 	(*GetProductByIDRequest)(nil),     // 1: inventory.product.GetProductByIDRequest
 	(*DeactivateProductRequest)(nil),  // 2: inventory.product.DeactivateProductRequest
@@ -1240,8 +1401,10 @@ var file_proto_inventory_product_product_proto_goTypes = []any{
 	(*GetProductsByIDsRequest)(nil),   // 11: inventory.product.GetProductsByIDsRequest
 	(*ProductBasicInfo)(nil),          // 12: inventory.product.ProductBasicInfo
 	(*GetProductsByIDsResponse)(nil),  // 13: inventory.product.GetProductsByIDsResponse
+	(*CheckConversionRequest)(nil),    // 14: inventory.product.CheckConversionRequest
+	(*CheckConversionResponse)(nil),   // 15: inventory.product.CheckConversionResponse
 }
-var file_proto_inventory_product_product_proto_depIdxs = []int32{
+var file_inventory_product_product_proto_depIdxs = []int32{
 	8,  // 0: inventory.product.ProductResponse.unit_of_measure:type_name -> inventory.product.UnitOfMeasureInfo
 	9,  // 1: inventory.product.ListProductsResponse.products:type_name -> inventory.product.ProductResponse
 	12, // 2: inventory.product.GetProductsByIDsResponse.products:type_name -> inventory.product.ProductBasicInfo
@@ -1251,39 +1414,41 @@ var file_proto_inventory_product_product_proto_depIdxs = []int32{
 	3,  // 6: inventory.product.ProductService.ListProducts:input_type -> inventory.product.ListProductsRequest
 	4,  // 7: inventory.product.ProductService.UpdateProduct:input_type -> inventory.product.UpdateProductRequest
 	11, // 8: inventory.product.ProductService.GetProductsByIDs:input_type -> inventory.product.GetProductsByIDsRequest
-	5,  // 9: inventory.product.ProductService.CreateProduct:output_type -> inventory.product.CreateProductResponse
-	9,  // 10: inventory.product.ProductService.GetProductByID:output_type -> inventory.product.ProductResponse
-	6,  // 11: inventory.product.ProductService.DeactivateProduct:output_type -> inventory.product.DeactivateProductResponse
-	10, // 12: inventory.product.ProductService.ListProducts:output_type -> inventory.product.ListProductsResponse
-	7,  // 13: inventory.product.ProductService.UpdateProduct:output_type -> inventory.product.UpdateProductResponse
-	13, // 14: inventory.product.ProductService.GetProductsByIDs:output_type -> inventory.product.GetProductsByIDsResponse
-	9,  // [9:15] is the sub-list for method output_type
-	3,  // [3:9] is the sub-list for method input_type
+	14, // 9: inventory.product.ProductService.CheckConversion:input_type -> inventory.product.CheckConversionRequest
+	5,  // 10: inventory.product.ProductService.CreateProduct:output_type -> inventory.product.CreateProductResponse
+	9,  // 11: inventory.product.ProductService.GetProductByID:output_type -> inventory.product.ProductResponse
+	6,  // 12: inventory.product.ProductService.DeactivateProduct:output_type -> inventory.product.DeactivateProductResponse
+	10, // 13: inventory.product.ProductService.ListProducts:output_type -> inventory.product.ListProductsResponse
+	7,  // 14: inventory.product.ProductService.UpdateProduct:output_type -> inventory.product.UpdateProductResponse
+	13, // 15: inventory.product.ProductService.GetProductsByIDs:output_type -> inventory.product.GetProductsByIDsResponse
+	15, // 16: inventory.product.ProductService.CheckConversion:output_type -> inventory.product.CheckConversionResponse
+	10, // [10:17] is the sub-list for method output_type
+	3,  // [3:10] is the sub-list for method input_type
 	3,  // [3:3] is the sub-list for extension type_name
 	3,  // [3:3] is the sub-list for extension extendee
 	0,  // [0:3] is the sub-list for field type_name
 }
 
-func init() { file_proto_inventory_product_product_proto_init() }
-func file_proto_inventory_product_product_proto_init() {
-	if File_proto_inventory_product_product_proto != nil {
+func init() { file_inventory_product_product_proto_init() }
+func file_inventory_product_product_proto_init() {
+	if File_inventory_product_product_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_inventory_product_product_proto_rawDesc), len(file_proto_inventory_product_product_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_inventory_product_product_proto_rawDesc), len(file_inventory_product_product_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   14,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_proto_inventory_product_product_proto_goTypes,
-		DependencyIndexes: file_proto_inventory_product_product_proto_depIdxs,
-		MessageInfos:      file_proto_inventory_product_product_proto_msgTypes,
+		GoTypes:           file_inventory_product_product_proto_goTypes,
+		DependencyIndexes: file_inventory_product_product_proto_depIdxs,
+		MessageInfos:      file_inventory_product_product_proto_msgTypes,
 	}.Build()
-	File_proto_inventory_product_product_proto = out.File
-	file_proto_inventory_product_product_proto_goTypes = nil
-	file_proto_inventory_product_product_proto_depIdxs = nil
+	File_inventory_product_product_proto = out.File
+	file_inventory_product_product_proto_goTypes = nil
+	file_inventory_product_product_proto_depIdxs = nil
 }
